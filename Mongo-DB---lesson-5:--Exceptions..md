@@ -2,7 +2,7 @@
 
 `PyMong`o is a Python driver for `MongoDB`, which is a popular NoSQL database. When working with `PyMongo`, you may encounter various **exceptions** that are raised in different situations. These exceptions provide information about errors or exceptional conditions that occur during the execution of your MongoDB operations. Here are some commonly used PyMongo exceptions:
 
-- `pymongo.errors.ConnectionError`: Raised when there is an error establishing a connection to the MongoDB server.
+- `pymongo.errors.ConnectionFailure`: Raised when there is an error establishing a connection to the MongoDB server.
 
 - `pymongo.errors.OperationFailure`: Raised when a database operation fails. It can occur due to authentication failures, write errors, or other command-specific errors.
 
