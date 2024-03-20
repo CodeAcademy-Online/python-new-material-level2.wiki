@@ -1,0 +1,128 @@
+## What is routing?
+
+Routing in Flask is the process where you define how the server of the application should respond to various HTTP requests such as "GET", "POST", "PUT", "DELETE", etc. In this lesson, we will focus on GET requests.
+
+A GET request is one of the HTTP protocol methods used by a client (e.g., a web browser) to retrieve information from the server. When a client makes a GET request, it requests a specific resource (e.g., a page or data) from the server.
+
+For example, by entering [www.google.lt](http://www.google.lt) in a browser, you make a GET request and receive the result.
+
+## How do you define a route?
+
+We define a route using the `@app.route()` decorator.
+
+`@app.route` is a decorator used in Flask to associate URL routes with functions. When you use the `@app.route` decorator above a function, you specify which URL route should be associated with that function. For example:
+
+```python
+from flask import Flask
+from flask import Response
+
+app: Flask = Flask(__name__)
+
+@app.route('/first/')
+def first_page() -> Response:
+    return 'My first page'
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+Now, when you open the page - [http://127.0.0.1:5000/first/](http://127.0.0.1:5000/first/) in your browser, you will see the text returned by your function.
+
+If we want this function to trigger as soon as the page is opened, we can modify our code like this:
+
+```python
+from flask import Flask
+from flask import Response
+
+app: Flask = Flask(__name__)
+
+@app.route('/')
+def first_page() -> Response:
+    return 'My first page'
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+Instead of "/first/", we changed the `app.route` argument to "/". This code associates the main page (URL /) with the `main()` function, which simply returns a greeting message.
+
+We can also add an additional route, for example:
+
+```python
+@app.route('/profile')
+def profile() -> Response:
+    return 'Profile page of ...'
+```
+
+Now, when you open the page [http://127.0.0.1:5000/profile/](http://127.0.0.1:5000/profile/), you will see the text: "Profile page of...".
+
+## Dynamic Routes
+
+Flask also allows creating dynamic routes that accept parameters in the URL. This is very useful when we have different data that we want to display on the same page but use the same route. We can enhance our "profile" route and function.
+
+```python
+@app.route('/profile/<name>')
+def profile(name) -> Response:
+    return f'Profile page of... {name}'
+```
+
+This code would create a route that accepts a username in the URL (/profile/<name>) and provides a greeting message with that name.
+
+If we visit [http://127.0.0.1:5000/profile/tomas](http://127.0.0.1:5000/profile/tomas), we would see:
+
+```plaintext
+Profile page of tomas
+```
+
+If we visit [http://127.0.0.1:5000/profile/mantas](http://127.0.0.1:5000/profile/mantas), we would see:
+
+```plaintext
+Profile page of mantas
+```
+
+As you can see, we display the parameter obtained from the URL.
+
+## Summary
+
+In summary, Flask's routing system allows easy management of application navigation and customization of content for the user. By using the `@app.route` decorator, we can quickly create mappings between URLs and functions, thereby facilitating the development of web applications.
+
+This structure helps maintain clean and accessible code, making it easier to review and maintain, as all the routes of the functions' actions are clearly defined.
+
+**Full lesson code:**
+
+```python
+from flask import Flask
+from flask import Response
+
+app: Flask = Flask(__name__)
+
+@app.route('/')
+def first_page() -> Response:
+    return 'My first page'
+
+@app.route('/profile/<name>')
+def profile(name) -> Response:
+    return f'Profile page of... {name}'
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+### Exercise 1: Understanding Routing in Flask
+
+Objective: Understand the concept of routing in Flask and its role in handling HTTP requests.
+
+Exercise: Explain in your own words what routing means in Flask and how it facilitates communication between clients (e.g., web browsers) and servers. Additionally, describe the significance of GET requests in this context and provide an example scenario where a GET request is made.
+
+### Exercise 2: Defining Routes in Flask
+
+Objective: Learn how to define routes using the @app.route() decorator in Flask.
+
+Exercise: Define a new route in the given Flask application (app.py) that responds to the URL "/products" and returns a message saying "Welcome to the Products page." Test the newly defined route by accessing http://127.0.0.1:5000/products/ in your browser.
+
+### Exercise 3: Dynamic Routes in Flask
+
+Objective: Understand how to create dynamic routes in Flask that accept parameters in the URL.
+
+Exercise: Enhance the existing Flask application (app.py) by creating a dynamic route for user profiles. Modify the profile() function to accept a username parameter in the URL and display a personalized greeting message with that name. Test the dynamic route functionality by accessing http://127.0.0.1:5000/profile/tomas and http://127.0.0.1:5000/profile/mantas in your browser to see different profile pages for different users.
+
