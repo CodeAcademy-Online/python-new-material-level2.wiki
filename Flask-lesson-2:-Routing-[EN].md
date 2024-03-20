@@ -44,7 +44,7 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
-Instead of "/first/", we changed the `app.route` argument to "/". This code associates the main page (URL /) with the `main()` function, which simply returns a greeting message.
+We changed the app.route from "/first/" to "/". This makes the main page (URL /) go to the first_page() function, which simply returns a greeting message.
 
 We can also add an additional route, for example:
 
