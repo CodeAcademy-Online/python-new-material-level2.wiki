@@ -114,4 +114,5 @@ Sąmoningai palikite klaidą app.py faile ir išjunkit derinimo režimą. Pavyzd
 Tobulinti pateiktą Flask programą (app.py), įtraukiant du papildomus maršrutus:
 
 Sukurti maršrutą adresui "/apie", kuris grąžina pranešimą "Tai yra Apie puslapis."
+
 Sukurti maršrutą adresui "/kontaktai", kuris grąžina pranešimą "Susisiekite su mumis el. paštu: jūsų@elpaštas.com".
