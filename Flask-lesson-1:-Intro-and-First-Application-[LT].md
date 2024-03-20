@@ -101,11 +101,11 @@ if __name__ == '__main__':
 ```
 
 ## Užduotys
-Pratimas 1: Flask programos adaptavimas
+### Pratimas 1: Flask programos adaptavimas
 
 Modifikuoti esamą Flask programą (app.py), kad esamasis maršrutas ("/") rodytų pranešimą su studento vardu ir pavarde. 
 
-Pratimas 2: Flask debug režimas
+### Pratimas 2: Flask debug režimas
 
 Sąmoningai palikite klaidą app.py faile ir išjunkit derinimo režimą. Pavyzdžiui, galite pakeisti hello() funkciją taip, kad ji grąžintų neapibrėžtą kintamąjį. Paleidus programą su įjungtu derinimo režimu (debug=True), stebėti Flask suteiktą klaidos pranešimą. Išsiaiškinkite, kas atsitiks jei išjunksite debug rėžimą? 
 
