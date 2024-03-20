@@ -82,7 +82,9 @@ You should see the message "Hello, World! This is my first Flask application." d
 
 Congratulations! You have successfully created and run your first Flask application.
 
-Exercises:
+## Exercises:
+
+**Note**: As we won't include exercises in the next lesson, please create a separate Python file named exercise_app.py specifically for these exercises. This will keep the main app.py file clean and focused on the lesson content.
 
 ### Exercise 1: Customizing Flask Application
 
