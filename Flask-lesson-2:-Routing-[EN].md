@@ -108,6 +108,10 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
+## Exercises
+
+**Note**: As we won't include exercises in the next lesson, please create a separate Python file named exercise_app.py specifically for these exercises. This will keep the main app.py file clean and focused on the lesson content.
+
 ### Exercise 1: Understanding Routing in Flask
 
 Objective: Understand the concept of routing in Flask and its role in handling HTTP requests.
@@ -116,13 +120,12 @@ Exercise: Explain in your own words what routing means in Flask and how it facil
 
 ### Exercise 2: Defining Routes in Flask
 
-Objective: Learn how to define routes using the @app.route() decorator in Flask.
+Objective: Practice defining routes with variable paths in Flask, allowing for more flexible and dynamic URL handling.
 
-Exercise: Define a new route in the given Flask application (app.py) that responds to the URL "/products" and returns a message saying "Welcome to the Products page." Test the newly defined route by accessing http://127.0.0.1:5000/products/ in your browser.
+Exercise: Modify the Flask application (app.py) to include a route that accepts variable paths for product categories. For example, create a route that responds to URLs like "/products/electronics", "/products/clothing", etc., and returns a message indicating the selected product category. Test the newly defined route by accessing different product category URLs in your browser.
 
-### Exercise 3: Dynamic Routes in Flask
+### Exercise 3: More Dynamic Routes in Flask
 
-Objective: Understand how to create dynamic routes in Flask that accept parameters in the URL.
+Objective: Practice creating dynamic routes in Flask using simple data manipulation techniques without the need for external databases or APIs.
 
-Exercise: Enhance the existing Flask application (app.py) by creating a dynamic route for user profiles. Modify the profile() function to accept a username parameter in the URL and display a personalized greeting message with that name. Test the dynamic route functionality by accessing http://127.0.0.1:5000/profile/tomas and http://127.0.0.1:5000/profile/mantas in your browser to see different profile pages for different users.
-
+Exercise: Enhance the existing Flask application (exercise_app.py) by creating a dynamic route for user profiles. Modify the profile() function to accept a username as a parameter in the URL and display a personalized greeting message with that name. Additionally, displays a list of hobbies associated with each user. Use a dictionary to store user profiles and their corresponding hobbies.
