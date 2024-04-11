@@ -1,5 +1,3 @@
-# Testing [lesson 1]: Introduction to testing
-
 Testing is a fundamental practice in Python that involves creating small programs to
 verify the correctness of your code. These tests act like safety nets, catching errors
 and unexpected behavior before they cause problems in your main application.
