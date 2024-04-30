@@ -1,8 +1,8 @@
-## Daugkartinis paveldėjimas ir MRO (metodų pertvarkymo tvarka)
+## Daugkartinis paveldėjimas ir `MRO` (metodų pertvarkymo tvarka)
 
-Pythono kalboje,  klasė **gali paveldėti iš kelių superklasių**, ši sąvoka vadinama `daugialypiu paveldėjimu`. Tai leidžia klasei paveldėti atributus ir metodus iš kelių viršklasių.
+Python kalboje,  klasė **gali paveldėti iš kelių superklasių**, ši sąvoka vadinama `daugialypiu paveldėjimu`. Tai leidžia klasei paveldėti atributus ir metodus iš kelių paveldimų klasių.
 
-Pateikiame pavyzdį, kaip naudoti kartotinį paveldėjimą "Python":
+Pateikiame pavyzdį, kaip naudoti `kartotinį` paveldėjimą "Python" kalboje:
 ```python
 
 class Animal:
@@ -42,17 +42,17 @@ dogcat.make_sound()  # prints "Bark"
 
 ```
 
-Pirmiau pateiktame pavyzdyje `DogCat` klasė paveldi iš `Dog` ir `Cat` klasių. Ji turi prieigą prie visų šių klasių atributų ir metodų. Kai sukuriame DogCat` egzempliorių, jis pirmiausia iškviečia `Dog` klasės `__init__` metodą, nurodydamas argumentus vardas ir veislė, o tada iškviečia `Cat` klasės `__init__` metodą, nurodydamas argumentus `pavadinimas` ir `kailinė_palva`.
+Pirmiau pateiktame pavyzdyje `DogCat` klasė paveldi iš `Dog` ir `Cat` klasių. Ji turi prieigą prie visų šių klasių **atributų** ir **metodų**. Kai sukuriame DogCat` egzempliorių, jis pirmiausia iškviečia `Dog` klasės `__init__` metodą, nurodydamas argumentus `name` ir `breed`, o tada iškviečia `Cat` klasės `__init__` metodą, nurodydamas argumentus `name` ir `fur_color`.
 
 Kai iškviečiame `DogCat` egzemplioriaus `make_sound` metodą, jis naudoja metodo, apibrėžto `Dog` klasėje, realizaciją, nes `Dog` klasė paveldimumo sąraše yra pirmiau už `Cat` klasę.
 
-Daugkartinis paveldėjimas gali būti galingas įrankis, tačiau dėl jo kodas gali tapti sudėtingesnis ir sunkiau suprantamas, todėl jį reikėtų naudoti atsargiai.
+_Daugkartinis paveldėjimas_ gali būti galingas įrankis, tačiau dėl jo kodas gali tapti sudėtingesnis ir sunkiau suprantamas, todėl jį reikėtų naudoti atsargiai.
 
 ### MRO
 
 Python programoje, kai klasė paveldi iš kelių superklasių, gali būti neaišku, kurią atributo ar metodo versiją naudoti. Šiam dviprasmiškumui išspręsti "Python" naudoja mechanizmą, vadinamą **metodų skirstymo tvarka (MRO)**.
 
-MRO - tai tvarka, kuria klasės atributai ir metodai paveldimi iš jos `viršinių klasių`. Ji nustato, kuri atributo ar metodo realizacija bus naudojama, kai klasės egzempliorius jį iškvies.
+`MRO` - tai tvarka, kuria klasės atributai ir metodai paveldimi iš jos `viršinių klasių` (). Ji nustato, kuri atributo ar metodo realizacija bus naudojama, kai klasės egzempliorius jį iškvies.
 
 Štai pavyzdys, kaip MRO veikia Pythone:
 
@@ -99,7 +99,7 @@ print(D.__mro__)
 
 ## Daugiapakopis paveldėjimas
 
-Pythone klasė gali paveldėti iš klasės, kuri pati paveldi iš kitos klasės - ši sąvoka vadinama `daugiapakopiu paveldėjimu`. Tai leidžia klasei _paveldėti atributus ir metodus iš kelių paveldėjimo hierarchijos lygių_.
+Python kalboje klasė gali paveldėti iš klasės, kuri pati paveldi iš kitos klasės - ši sąvoka vadinama `daugiapakopiu paveldėjimu`. Tai leidžia klasei _paveldėti atributus ir metodus iš kelių paveldėjimo hierarchijos lygių_.
 
 Štai pavyzdys, kaip naudoti kelių lygių paveldėjimą "Python":
 
@@ -129,7 +129,7 @@ Kai sukuriame `C` egzempliorių ir iškviečiame `foo` metodą, jis naudoja `foo
 
 ## Metodo perėmimas
 
-Pythone `paviršutinė klasė` gali **pakeisti** savo viršklasės atributus ir metodus. Tai reiškia, kad poklasis gali apibrėžti savo atributo ar metodo, kuris jau egzistuoja superklasėje, įgyvendinimą.
+Pythone `klasė` gali **pakeisti** savo viršklasės atributus ir metodus. Tai reiškia, kad poklasis gali apibrėžti savo atributo ar metodo, kuris jau egzistuoja superklasėje, įgyvendinimą.
 
 Pateikiame pavyzdį, kaip naudoti metodų perėmimą:
 
@@ -156,7 +156,7 @@ car = Car("Honda", "Accord", 2020)
 car.start()  # prints "Inserting key in 2020 Honda Accord", "Starting Honda Accord"
 
 ```
-Šiame pavyzdyje `Automobilių` klasė paveldi iš `Transporto priemonių` klasės ir **perima** `Start` metodą. Kai sukuriame `Car` egzempliorių ir iškviečiame `start` metodą, jis naudoja `start` metodo, apibrėžto `Car` klasėje, realizaciją, kuri spausdina pranešimą apie raktelio įkišimą į automobilį. Tada jis iškviečia `Vehicle` klasės `start` metodą, naudodamas `super().start()` sintaksę, kuri spausdina pranešimą apie automobilio užvedimą.
+Šiame pavyzdyje `Car` klasė paveldi iš `Vehicle` klasės ir **perima** `Start` metodą. Kai sukuriame `Car` egzempliorių ir iškviečiame `start` metodą, jis naudoja `start` metodo, apibrėžto `Car` klasėje, realizaciją, kuri spausdina pranešimą apie raktelio įkišimą į automobilį. Tada jis iškviečia `Vehicle` klasės `start` metodą, naudodamas `super().start()` sintaksę, kuri spausdina pranešimą apie automobilio užvedimą.
 
 
 ## Pratimai: 
@@ -164,24 +164,24 @@ car.start()  # prints "Inserting key in 2020 Honda Accord", "Starting Honda Acco
 
 * Užduotis Nr.1:  
 
-  Apibrėžkite Shape klasę su šiais atributais ir metodais:
+  Apibrėžkite `Shape` klasę su šiais atributais ir metodais:
 
-  * Atributas name, kuris yra eilutė, reiškianti formos pavadinimą.
-  * Atributas sides, kuris yra sveikasis skaičius, reiškiantis figūros kraštinių skaičių.
-  * metodas area, kuris grąžina figūros plotą.
+  * atributas `name`(tipas- `string`), reiškianti formos pavadinimą.
+  * atributas `sides` (tipas - int), reiškiantis figūros kraštinių skaičių.
+  * metodas `area`, kuris grąžina figūros plotą.
 
   Tada apibrėžkite stačiakampio klasę, kuri paveldi iš formos klasės ir turi šiuos atributus bei metodus:
 
-  * atributas width, kuris yra kintamasis, reiškiantis stačiakampio plotį.
-  * Aukščio atributas, kuris yra kintamasis, žymintis stačiakampio aukštį.
-  * Metodas __init__, kuris inicializuoja pavadinimą, kraštines, plotį ir aukštį.
-  * metodas area, kuris pakeičia klasės Shape metodą area ir grąžina stačiakampio plotą.
+  * atributas `width`, kuris yra kintamasis, reiškiantis stačiakampio plotį.
+  * atributas `height`, kuris yra kintamasis, žymintis stačiakampio aukštį.
+  * Metodas `__init__`, kuris inicializuoja pavadinimą, kraštines, plotį ir aukštį.
+  * metodas `area`, kuris pakeičia klasės `Shape` metodą `area` ir grąžina stačiakampio plotą.
 
-  Galiausiai apibrėžkite Square klasę, kuri paveldi iš Rectangle klasės ir turi šiuos atributus bei metodus:
+  Galiausiai apibrėžkite `Square` klasę, kuri paveldi iš `Rectangle` klasės ir turi šiuos atributus bei metodus:
 
-  * Atributas side_length, kuris yra kintamasis, reiškiantis kvadrato kraštinių ilgį.
-  * Metodas __init__, kuris inicializuoja atributą side_length ir iškviečia klasės Rectangle metodą __init__, kad būtų inicializuotas vardas, kraštinės, 
-  pločio ir aukščio atributus.
+  * Atributas `side_length`, kuris yra kintamasis, reiškiantis kvadrato kraštinių ilgį.
+  * Metodas `__init__`, kuris inicializuoja atributą `side_length` ir iškviečia klasės `Rectangle` metodą ` __init__ `, kad būtų inicializuoti vardas, 
+    kraštinės, pločio ir aukščio atributai.
 
   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers#oop-advanced--inheritance) 
 
@@ -190,28 +190,28 @@ car.start()  # prints "Inserting key in 2020 Honda Accord", "Starting Honda Acco
  
   - Sukurti iš transporto priemonės klasės paveldimas klases: Autobusas, Taksi, Traukinys.
   - Viršklasėje įgyvendinkite bent penkis metodus, kurie apibūdintų šias transporto priemones.
-  - Numatytasis bet kurios transporto priemonės bilieto mokestis yra sėdimų vietų skaičius * 100 . Jei Transporto priemonė yra Autobusas 
-  - egzempliorius, turime pridėti papildomus 10 % prie visos kainos kaip techninės priežiūros mokestį.
+  - Numatytasis bet kurios transporto priemonės bilieto mokestis yra sėdimų vietų skaičius * 100 . 
+  - Jei transporto priemonė yra Autobuso klasės egzempliorius, turime pridėti papildomus 10 % prie visos kainos kaip techninės priežiūros mokestį.
 
 * Užduotis Nr.3:
 
   - Apibrėžkite gyvūnų, žinduolių ir primatų klases.
-  - Gyvūnas turi turėti atributą name ir metodą make_noise().
-  - Mammal turėtų turėti atributą warm_blooded ir metodą give_birth().
-  - Primate turėtų turėti atributą opposable_thumbs ir metodą swing().
-  - Patikrinkite klases sukurdami šimpanzę ir priversdami ją atlikti įvairius veiksmus :) 🐒 
+  - `Animal`turi turėti atributą `name` ir metodą `make_noise`.
+  - `Mammal` turėtų turėti atributą `warm_blooded` ir metodą `give_birth`.
+  - `Primate` turėtų turėti atributą `opposable_thumbs` ir metodą `swing`.
+  - Patikrinkite klases sukurdami klasę, reprezentuojančia šimpanzę ir priversdami ją atlikti įvairius veiksmus :) 🐒 
 
   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers#task-nr3) 
 
 * Užduotis Nr.4: 
 
-  Tarkime, turime klases: A, B ir C:
-    - Pakeiskite programą taip, kad į A klasę būtų pridėtas metodas say_hello, kuris spausdina "Sveiki iš A klasės".
-    - Modifikuokite programą taip, kad į B klasę būtų pridėtas metodas say_hello, kuris spausdina "Hello from class B".
-    - Modifikuokite programą, kad į C klasę būtų įtrauktas metodas say_hello, kuris spausdina "Sveiki iš C klasės".
-    - Sukurkite C klasės objektą ir iškvieskite jam metodą say_hello. Koks bus išvesties rezultatas?
-    - Pakeiskite programą taip, kad B klasės metodas say_hello iškviestų A klasės metodą say_hello naudodamas super() funkciją.
-    - Sukurkite C klasės objektą ir vėl iššaukite jo metodą say_hello. Koks dabar bus išvesties rezultatas?
+  Tarkime, turime klases: `A`, `B` ir `C`:
+    - Pakeiskite programą taip, kad į `A` klasę būtų pridėtas metodas `say_hello`, kuris spausdina "Hello from class A".
+    - Modifikuokite programą taip, kad į `B` klasę būtų pridėtas metodas say_hello, kuris spausdina "Hello from class B".
+    - Modifikuokite programą, kad į `C` klasę būtų įtrauktas metodas `say_hello`, kuris spausdina "Hello from class C".
+    - Sukurkite `C` klasės objektą ir iškvieskite jam metodą `say_hello`. Koks bus išvesties rezultatas?
+    - Pakeiskite programą taip, kad `B` klasės metodas `say_hello` iškviestų `A` klasės metodą `say_hello` naudodamas `super()` funkciją.
+    - Sukurkite `C` klasės objektą ir vėl iššaukite jo metodą `say_hello`. Koks dabar bus išvesties rezultatas?
 
 ## 🌐 Papildomas skaitymas (arba žiūrėjimas 📺 ):
 
