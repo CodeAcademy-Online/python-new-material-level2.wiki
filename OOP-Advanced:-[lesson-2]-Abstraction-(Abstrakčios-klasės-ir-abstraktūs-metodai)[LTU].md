@@ -1,10 +1,10 @@
-## Abstrakčios klasės ir metodai
+## Abstrakčios klasės ir jų metodai
 
-Objektiniame programavime **abstrakcija** yra principas, padedantis atskirti klasės įgyvendinimo detales nuo jos **sąsajos** (žr. toliau ⏬ ), arba būdo, kuriuo kitos klasės sąveikauja su ja. Tai leidžia užtikrinti didesnį lankstumą ir pakartotinį kodo panaudojimą, nes klasės įgyvendinimą galima keisti nedarant poveikio kitoms sistemos dalims.
+Objektiniame programavime **abstrakcija** yra principas, padedantis atskirti klasės įgyvendinimo detales nuo jos **sąsajos** (žr. toliau ⏬ ), arba būdo, kuriuo kitos klasės sąveikauja su ja. Tai leidžia užtikrinti didesnį lankstumą ir pakartotinį kodo panaudojimą, nes klasės įgyvendinimą galima keisti nedarant poveikio kitoms sistemos/kodo dalims.
 
-**Pythone abstrakcija pasiekiama naudojant abstrakčias klases ir abstrakčius metodus**. `Abstrakti klasė` - tai klasė, kuri yra apibrėžta, bet **nėra skirta instantizuoti**. Vietoj to ji tarnauja kaip **šablonas** kitoms klasėms, iš kurių galima **paveldėti**. _Abstrakčios klasės gali apibrėžti abstrakčius metodus, t. y. metodus, kurie apibrėžiami abstrakčioje klasėje, bet neturi įgyvendinimo. Abstrakčios klasės poklasiai privalo **pateikti** šių metodų realizaciją.
+**Python kalboje, abstrakcija pasiekiama naudojant abstrakčias klases ir abstrakčius metodus**. `Abstrakti klasė` - tai klasė, kuri yra apibrėžta, bet **nėra skirta instantizuoti**. Vietoj to ji tarnauja kaip **šablonas** kitoms klasėms, iš kurių galima **paveldėti**. _Abstrakčios klasės gali apibrėžti abstrakčius metodus, t. y. metodus, kurie apibrėžiami abstrakčioje klasėje, bet neturi įgyvendinimo. Abstrakčios klasės poklasiai privalo **pateikti** šių metodų realizaciją.
 
-Pateikiame abstrakčios klasės pavyzdį Pythone:
+Pateikiame abstrakčios klasės pavyzdį Python kalboje:
 
 ```python
 from abc import ABC, abstractmethod
@@ -33,7 +33,7 @@ class Circle(Shape):
 ```
 Pirmiau pateiktame pavyzdyje `Shape` yra `abstrakti klasė`, apibrėžianti abstraktų metodą `area()`. `Rectangle` ir `Circle` klasės yra `Shape` poklasiai ir pateikia `area()` metodo realizacijas.
 
-Svarbu pastebėti, kad `ABC` ir `abstractmethod` yra python integruotos bibliotekos `abc` dalis, Ši biblioteka suteikė python `abstrakčią bazinę klasę (ABC)` ir dekoratorių (žr. kitą pamoką, TBA) `abstractmethod`, kurį reikia importuoti ir naudoti, įgyvendinant `abstrakčias` klases.
+Svarbu pastebėti, kad `ABC` ir `abstractmethod` yra python integruotos bibliotekos `abc` dalis, Ši biblioteka suteikė python `abstrakčią bazinę klasę (ABC)` ir dekoratorių (dekoratorius plačiau aptarsime kitose paskaitose) `abstractmethod`, kurį reikia importuoti ir naudoti, įgyvendinant `abstrakčias` klases.
 
 Taip pat svarbu paminėti, kad neleidžiama kurti abstrakčios klasės egzempliorių**, Jei bandysite sukurti abstrakčios klasės egzempliorių, "Python" iškels `TypeError` išimtį.
 
@@ -55,7 +55,7 @@ class Bike(Vehicle):
     def no_of_wheels(self) -> int:
         return 2
 ```
-Šiame pavyzdyje `Transporto priemonė` yra abstrakti klasė, apibrėžianti abstraktų metodą `ne_riedžių()`, o `Automobilis`, `Dviratis` yra konkretūs poklasiai, kurie pateikia metodo `ne_riedžių` realizaciją.
+Šiame pavyzdyje `Vehicle` yra abstrakti klasė, apibrėžianti abstraktų metodą `no_of_wheels`, o `Car`, `Bike` yra konkretūs poklasiai, kurie pateikia metodo `no_of_wheels` realizaciją.
 
 Dar vienas pavyzdys apie mokėjimo sistemas (sudėtingesnis: abstrakcija, paveldėjimas):
 
@@ -104,20 +104,20 @@ class PayPalPayment(Payment):
 
 `CreditCardPayment` ir `PayPalPayment` yra `Payment` poklasiai, kuriuose pateikiamos konkrečios dviejų abstrakčių metodų, apibrėžtų pagrindinėje klasėje, realizacijos.
 
-Kiekvienas poklasis turi savo mokėjimo apdorojimo ir sandorio ID generavimo būdą.
+Kiekvienas poklasis turi savo mokėjimo apdorojimo ir sandorio `ID` generavimo būdą.
 
-Kiekviena klasė taip pat turi egzemplioriaus kintamąjį transactions, kuriame pateikiamas sandorių, atliktų naudojant šį mokėjimo būdą, sąrašas. Kiekvienos klasės metodas `get_transactions()` grąžina per šį mokėjimo metodą atliktų operacijų sąrašą.
+Kiekviena klasė taip pat turi egzemplioriaus kintamąjį `transactions`, kuriame pateikiamas sandorių, atliktų naudojant šį mokėjimo būdą, sąrašas. Kiekvienos klasės metodas `get_transactions()` grąžina per šį mokėjimo metodą atliktų operacijų sąrašą.
 
 Šiame pavyzdyje parodyta, kaip _naudojama abstrakcija, siekiant atskirti skirtingų mokėjimo metodų įgyvendinimo detales nuo jų bendros sąsajos, apibrėžtos `Payment` klasėje. _Mokėjimo klasė pateikia šabloną, kuriuo turi sekti poklasiai, o poklasiai pateikia konkrečias abstrakčių metodų realizacijas _.
 
 **Geriausia praktika yra visus abstrakčius metodus laikyti atskiroje abstrakčioje klasėje**, taip galite užtikrinti, kad panašioms klasėms būdingos bendros savybės ir metodai bus užrašyti ir valdomi vienoje vietoje.
 
-Trumpai tariant - _pytono abstrakcijos principas leidžia atskirti įgyvendinimo detales nuo sąsajos, o abstrakčiosios klasės ir metodai suteikia galimybę apibrėžti šį atskyrimą pateikiant šabloną, kuriuo turi sekti poklasiai, taip poklasiai priversti įgyvendinti tam tikrus metodus, apibrėžtus abstrakčiojoje klasėje_.
+Trumpai tariant - _python abstrakcijos principas leidžia atskirti įgyvendinimo detales nuo sąsajos, o abstrakčiosios klasės ir metodai suteikia galimybę apibrėžti šį atskyrimą pateikiant šabloną, kuriuo turi sekti poklasiai, taip poklasiai priversti įgyvendinti tam tikrus metodus, apibrėžtus abstrakčiojoje klasėje_.
 
-## Abstrakti klasė vs sąsaja
+## Abstrakti klasė vs sąsaja (_interface_)
 Kaip jau žinome, abstrakčioji klasė yra klasė, kurioje yra vienas ar daugiau abstrakčiųjų metodų, t. y. metodų**, kurie turi apibrėžimą, bet neturi įgyvendinimo**. Konkretus abstrakčios klasės poklasis, prieš jį instancuojant, turi pateikti visų savo abstrakčių metodų realizaciją. Abstrakti klasė taip pat gali apibrėžti konkrečius metodus, kurie turi ir apibrėžtį, ir realizaciją.
 
-Kita vertus, **sąsaja** yra abstrakčių metodų, kuriuos klasė gali įgyvendinti, rinkinys**. Pythone nėra integruotos sąsajos sąvokos, tačiau ją galima įgyvendinti naudojant abstrakčią _bazinę klasę (ABC)_. Abstrakti bazinė klasė - tai klasė, kurioje yra tik abstraktūs metodai, ir ji nėra skirta instantizuoti. Vietoj to tikimasi, kad kitos klasės paveldės iš jos ir pateiks jos abstrakčių metodų realizacijas.
+Kita vertus, **sąsaja** yra abstrakčių metodų, kuriuos klasė gali įgyvendinti, rinkinys**. Python kalboje **nėra integruotos sąsajos sąvokos**, tačiau ją galima įgyvendinti naudojant abstrakčią _bazinę klasę (ABC)_. Abstrakti bazinė klasė - tai klasė, kurioje yra tik abstraktūs metodai, ir ji nėra skirta instantizuoti. Vietoj to tikimasi, kad kitos klasės paveldės iš jos ir pateiks jos abstrakčių metodų realizacijas.
 
 Štai abstrakčios klasės pavyzdys:
 
@@ -191,41 +191,40 @@ print(fish.eat())
 ## Pratimai: 
 🧠 : Pakartokite [OOP 2 dalis](https://github.com/CodeAcademy-Online/python-new-material/wiki/Lesson-19:-OOP-(-Part-2))
 
-* **Užduotis Nr.1**:
+* Nr.1:
   
-  Sukurkite abstrakčią klasę Animal, kurios įvestis - gyvūno vardas, ir ją inicializuokite. 
-  Sukurti `speak` abstraktų metodą, kurį galėtų perrašyti poklasiai.
-  Ir `get_name` metodą, kuris grąžina gyvūno vardą.
+  Sukurkite abstrakčią klasę `Animal`, kurios įvestis - gyvūno vardas, ir ją inicializuokite. 
+  Sukurti `speak` abstraktų metodą, kurį galėtų perrašyti poklasiai ir `get_name` metodą, kuris grąžina gyvūno vardą.
 
   Dabar sukurkite du gyvūnų poklasius: `Dog` ir `Cat`, kurie perrašo `speak` metodą ir pateikia realizaciją, grąžinančią eilutę "Dog 
-  sako Woof!" ir "Cat says Meow!".
+  says Woof!" ir "Cat says Meow!".
   
 
   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-1-1) 
 
-* **Užduotis Nr.2**:
+* Nr.2:
 
-  Sukurkite abstrakčią klasę `Money`, kuri įvesties duomenimis priima `currency` ir `value` bei ją inicializuoja. Klasė turi turėti šiuos metodus:
+   Sukurkite abstrakčią klasę `Money`, kuri į savo klasę priima `currency` ir `value` bei ją inicializuoja. Klasė turi turėti šiuos metodus:
    - `get_value` metodą, kuris grąžina pinigų vertę.
    - `get_currency` metodą, kuris grąžina pinigų valiutą.
-   - `convert_to_currency` abstraktus metodas, kuris įvesties metu priima tikslinę valiutą ir konvertavimo kursą ir konvertuoja pinigų vertę į tikslinę valiutą. 
-      valiutą.
+   - `convert_to_currency` abstraktus metodas, kuris įvesties metu priima valiutą ir konvertavimo kursą ir konvertuoja pinigų vertę į tikslinę 
+      valiutą. 
 
-   Dabar sukurkite du `Money` poklasius: `Cash` ir `Card`. Klasė `Cash` konstruktoriaus įraše turėtų priimti grynųjų pinigų nominalą, o 
-   turėtų įgyvendinti `konvertuoti_į_valiutą` metodą. Kortelės `Card` klasė konstruktoriaus įvestyje turėtų priimti kortelės kredito limitą ir turėtų 
+   Dabar sukurkite du `Money` poklasius: `Cash` ir `Card`. Klasė `Cash` konstruktoriaus įraše turėtų priimti grynųjų pinigų nominalą, ir
+   turėtų įgyvendinti `convert_to_currency` metodą. Kortelės `Card` klasė konstruktoriaus įvestyje turėtų priimti kortelės kredito limitą ir turėtų 
    įgyvendinti `convert_to_currency` metodą, naudodama konvertavimo kursą, kad konvertuotų kortelės vertę į tikslinę valiutą.
 
    [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2) 
 
-* **Užduotis Nr.3**:
+* Nr.3:
 
   Kaip ir ankstesniuose pavyzdžiuose, sukurkite savo pavyzdį. Abstrakčioje klasėje turėtų būti penki (3 abstraktūs ir 2 įprasti ) metodai. Sukurkite 2 
   poklasius, kurie paveldėtų abstrakčią klasę. 
 
-* **Užduotis Nr.4**: 
+* Nr.4: 
 
-  Sukurkite skaičiuotuvo programą: joje turėtų būti abstrakti klasė su metodais (abstrakčiais ir neabstrakčiais), bazinė klasė, `geometrijos`, `aritmetinis` skaičiuotuvas 
-  klases. 
+  Sukurkite skaičiuotuvo programą: joje turėtų būti abstrakti klasė su metodais (abstrakčiais ir neabstrakčiais), bazinė klasė, `geometrijos`, 
+  `aritmetinis` skaičiuotuvų poklasės. 
   Kiekviena poklasė turėtų turėti bent 5 metodus, kad būtų galima atlikti keletą prasmingų skaičiavimo operacijų. 
   
 ## 🌐 Papildomas skaitymas (arba žiūrėjimas 📺 ):
