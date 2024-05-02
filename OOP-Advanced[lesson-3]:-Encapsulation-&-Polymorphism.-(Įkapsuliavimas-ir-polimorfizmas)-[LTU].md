@@ -1,7 +1,7 @@
 ## Įkapsuliavimas
 
-Įkapsuliavimas yra esminis į objektus orientuoto programavimo aspektas. Paaiškinkime inkapsuliavimą paprastais žodžiais: **informacijos slėpimas**. Tai reiškia vidinės sąsajos atribojimą ir atribojimą nuo išorinio pasaulio.
-Pythone tai galima pasiekti naudojant prieigos modifikatorius, kuriais kontroliuojamas klasės atributų ir metodų matomumas.
+`Įkapsuliavimas` yra esminis į objektus orientuoto programavimo aspektas. Paaiškinkime inkapsuliavimą paprastais žodžiais: **informacijos slėpimas**. Tai reiškia vidinės sąsajos atribojimą ir atribojimą nuo išorinio pasaulio.
+Python kalboje tai galima pasiekti naudojant prieigos modifikatorius, kuriais kontroliuojamas klasės atributų ir metodų matomumas.
 
 Pavyzdžiui, panagrinėkime paprastą klasę, kuri vaizduoja asmenį, turintį vardą ir amžių:
 
@@ -41,14 +41,14 @@ print(person.get_age())   # Output: 30
 
 Naudodamiesi viešaisiais metodais, kuriuos pateikia `Person` klasė, galime **kontroliuojamai ir nuspėjamai sąveikauti su objektu, nežinodami klasės įgyvendinimo detalių**. Dėl to mūsų kodas tampa labiau modulinis ir lengviau prižiūrimas.
 
-Informacijos paslėpimo privalumai - sistemos sudėtingumo mažinimas ir patikimumo didinimas. Kodėl? Nes inkapsuliavimas apriboja skirtingų programinės įrangos komponentų tarpusavio priklausomybę.
+Informacijos paslėpimo privalumai - sistemos sudėtingumo mažinimas ir patikimumo didinimas. Kodėl? Nes `inkapsuliavimas` apriboja skirtingų programinės įrangos komponentų tarpusavio priklausomybę.
 
 ## Polimorfizmas
-`Polimorfizmas` - tai principas, pagal kurį viena daikto rūšis gali būti įvairių formų. Programavimo kontekste tai reiškia, kad viena programavimo kalbos esybė, priklausomai nuo konteksto, gali elgtis įvairiais būdais. Tai panašu į tai, kad toks žodis kaip `išreikšti` viename sakinyje gali būti veiksmažodis, kitame - daiktavardis, o trečiame - būdvardis. Raidžių seka puslapyje nesikeičia, tačiau prasmė, kurią jos suteikia sakiniui, kiekvienu atveju iš esmės skiriasi. Panašiai ir polimorfinėse programavimo kalbose viena esybė skirtinguose kontekstuose gali veikti skirtingai.
+`Polimorfizmas` - tai principas, pagal kurį viena daikto rūšis gali būti įvairių formų. Programavimo kontekste tai reiškia, kad viena programavimo kalbos esybė, priklausomai nuo konteksto, gali elgtis įvairiais būdais. Tai panašu į tai, kad toks žodis kaip `express` viename sakinyje gali būti veiksmažodis, kitame - daiktavardis, o trečiame - būdvardis. Raidžių seka puslapyje nesikeičia, tačiau prasmė, kurią jos suteikia sakiniui, kiekvienu atveju iš esmės skiriasi. Panašiai ir polimorfinėse programavimo kalbose viena esybė skirtinguose kontekstuose gali veikti skirtingai.
 
 
 ### Operatoriaus polimorfizmas
-Operatorių polimorfizmas, arba operatorių perkrovimas, reiškia, kad vienas simbolis gali būti naudojamas kelioms operacijoms atlikti. Vienas iš paprasčiausių pavyzdžių yra sudėties operatorius `+`. Pythono sudėties operatorius skirtingai veikia skirtingų `duomenų tipų` atžvilgiu. Pavyzdžiui, jei `+` veikia su dviem sveikaisiais skaičiais, rezultatas yra adityvus, grąžinama dviejų sveikųjų skaičių suma: 
+Operatorių polimorfizmas, arba operatorių perkrovimas (`overloading`), reiškia, kad vienas simbolis gali būti naudojamas kelioms operacijoms atlikti. Vienas iš paprasčiausių pavyzdžių yra sudėties operatorius `+`. Python kalboje sudėties operatorius skirtingai veikia skirtingų `duomenų tipų` atžvilgiu. Pavyzdžiui, jei `+` veikia su dviem sveikaisiais skaičiais, rezultatas yra adityvus, grąžinama dviejų sveikųjų skaičių suma: 
 
 ```python
 int_one = 10
@@ -58,7 +58,7 @@ print(int_one + int_two)
 ```
 Pirmiau pateiktame pavyzdyje operatorius `+` sudeda `10` ir `15`, todėl išvesties rezultatas yra `25`.
 
-Tačiau jei pridėjimo operatorius naudojamas dviem eilutėms, **jis sujungia** eilutes. Štai pavyzdys, kaip + operatorius veikia eilutės duomenų tipus: 
+Tačiau jei pridėjimo operatorius naudojamas dviem eilutėms, **jis sujungia** eilutes. Štai pavyzdys, kaip `+` operatorius veikia eilutės duomenų tipus: 
 
 ```python
 str_one = "10"
@@ -86,11 +86,11 @@ print(len(list_one))
 ```
 Rezultatai yra atitinkamai `6` ir `4`, nes funkcija `len()` skaičiuoja simbolių skaičių eilutėje ir įrašų skaičių sąraše. Funkcija veikia skirtingai, priklausomai nuo duomenų, su kuriais ji veikia, pobūdžio.
 
-### Klasių ir metodų polimorfizmas, metodų perėmimas.
+### Klasių ir metodų polimorfizmas, metodų perėmimas (overriding).
 
-Python polimorfiškumas palengvina klasių ir metodų pertvarkymą. Atminkite, kad klasė yra tarsi projektas, o objektas yra konkretus šio projekto įkūnijimas. Taigi, metodas, kuris yra klasės dalis, pasikartos objektuose, kurie instancuoja tą klasę. Panašiai, jei sukursite naują klasę iš jau egzistuojančios klasės, naujoji klasė paveldės jau egzistuojančios klasės metodus. Šiuo atveju nauja klasė vadinama "dukterine klase", o jau egzistuojanti klasė - "tėvine klase".
+Python polimorfiškumas palengvina klasių ir metodų pertvarkymą. Atminkite, kad klasė yra tarsi projektas, o objektas yra konkretus šio projekto įkūnijimas. Taigi, metodas, kuris yra klasės dalis, pasikartos objektuose, kurie yta tos klasės intacijos objektai. Panašiai, jei sukursite naują klasę iš jau egzistuojančios klasės, naujoji klasė paveldės jau egzistuojančios klasės metodus. Šiuo atveju nauja klasė vadinama "dukterine klase", o jau egzistuojanti klasė - "tėvine/pagrindine klase".
 
-Pythone galima, kad "antrinė klasė" **pakeistų** savo viršklasės atributus ir metodus. Tai reiškia, kad poklasis gali apibrėžti savo atributo ar metodo, kuris jau egzistuoja viršklasėje, įgyvendinimą.
+Python kalboje galima, kad "antrinė klasė" **pakeistų** savo pagrindinės klasės atributus ir metodus. Tai reiškia, kad poklasis gali apibrėžti savo atributo ar metodo, kuris jau egzistuoja pagrindinėje klasėje, įgyvendinimą.
 
 Pateikiame pavyzdį, kaip naudoti metodų perėmimą:
 
@@ -122,26 +122,25 @@ car.start()  # prints "Inserting key in 2020 Honda Accord", "Starting Honda Acco
 ## Pratimai: 
 🧠 : Pakartokite [OOP 2 dalis](https://github.com/CodeAcademy-Online/python-new-material/wiki/Lesson-19:-OOP-(-Part-2))
 
-* Užduotis Nr.1:  
-
-   Nasa turi apskaičiuoti naujos misijos išlaidas: naudodamiesi OOP principais įgyvendinkite bazės ir kosminio laivo klases.
-   Sukurkite paprastą skaičiuoklę su: 
+* Nr.1:  
+   Nasa turi apskaičiuoti naujos misijos išlaidas: naudodamiesi OOP principais įgyvendinkite bazės (Base) ir kosminio laivo (Space Shuttle) klases.
+   Sukurkite paprastą skaičiuoklę: 
    - Bazinė klasė turėtų suteikti galimybę sužinoti informaciją apie erdvėlaivius (amžių, kainą, pagaminimo metus, svorį ir t. t. ).
    - Naudodami pagrindinę klasę turėtumėte galėti apskaičiuoti misijos sąnaudas, kurias sudaro: degalų sąnaudos (FUEL_COST x BURN_RATE (kg/mylia) * 
      BURN_RATE_VARIABLE (2500 / orbitos aukštis (myliomis))) , vidutinės personalo išlaidos ( ppl x bazinis_darbo užmokestis ).
    - Paruoškite galutinę ataskaitą failo dokumente ir ekrane naudodami metodą `get_full_report` su visais surinktais ir apskaičiuotais duomenimis. 
 
 * Kavinės projektas:
-  Sukurkite `gyvą` meniu ir mokėjimo sistemą (taip pat vadinamą konsoline programa):
-  - Pirmiausia programa turėtų paklausti, ar staliukas rezervuotas/ne (nurodant savo vardą ir pavardę). Ir tada, jei ne, paskirtų jums staliuką (yra tam tikras 
-    skaičius vienviečių, dviviečių ar šeimyninių staliukų). Po to, kai stalas bus jums priskirtas, sistema turėtų parodyti, kiek yra laisvų stalų ir kiek jų yra. 
-    rezervuota ir (arba) užimta. Sistema turi galėti parodyti rezervuoto staliuko savininko vardą ir pavardę (CLI parinktis: įveskite rezervuoto staliuko numerį; 
-    REZULTATAI: Vardas ir pavardė / laikas rezervuotas). 
-  - Priskyrus staliuką, sistema turi rodyti įvairius pusryčių, pietų , vakarienės , gėrimų (alkoholio. be alkoholio) meniu variantus, iš kurių būtų galima rinktis. 
-    Į specialųjį meniu turi būti įtrauktas ir vegetarams bei veganams skirtas meniu. Prie visų meniu punktų turi būti nurodytas svoris, paruošimo laikas minutėmis, 
-    kalorijos ir kaina.
-  - Turiu turėti galimybę keisti užsakymą prieš mokėjimo skiltį. Taigi galiu ištrinti, pridėti daugiau, atnaujinti to paties užsakymo sumą.
-  - Turėčiau galėti pasirinkti, ką noriu, iš visų meniu vienu užsakymu. Baigęs turiu matyti, ką pasirinkau, visą mokėtiną sumą ir 
+  Sukurkite restorano meniu ir mokėjimo sistemą (konsolinės programos pagrindu):
+  - Pirmiausia programa turėtų paklausti, ar staliukas rezervuotas/ne (nurodant savo vardą ir pavardę). Jei ne, paskirtų jums staliuką (yra tam 
+    tikras skaičius vienviečių, dviviečių ar šeimyninių staliukų). Po to, kai stalas bus jums priskirtas, sistema turėtų parodyti, kiek yra laisvų stalų 
+    ir kiek jų yra rezervuota ir (arba) užimta. Sistema turi galėti parodyti rezervuoto staliuko savininko vardą ir pavardę (CLI parinktis: įveskite 
+    rezervuoto staliuko numerį; REZULTATAI: Vardas ir pavardė / laikas rezervuotas). 
+  - Priskyrus staliuką, sistema turi rodyti įvairius pusryčių, pietų , vakarienės , gėrimų (alkoholio. be alkoholio) meniu variantus, iš kurių būtų 
+    galima rinktis. Į specialųjį meniu turi būti įtrauktas ir vegetarams bei veganams skirtas meniu. Prie visų meniu punktų turi būti nurodytas svoris, 
+    paruošimo laikas minutėmis, kalorijos ir kaina.
+  - Implementuoti galimybę keisti užsakymą prieš mokėjimo atlikimą. (panaikinti pasirinkimus, pridėti daugiau/mažiau ir t.t)
+  - Klientas turi turėti galimybę pasirinkti iš visų meniu vieno užsakymo metu. Baigęs turiu matyti, ką pasirinkau, visą mokėtiną sumą ir 
     apytikslį laiką, kol bus patiektas maistas.
   - Į galutinę sąskaitą įtraukti galimybę pridėti arbatpinigių (% nuo visos kainos).
   - Atlikus mokėjimą , sistema turėtų sugeneruoti kvitą (registruoti).
