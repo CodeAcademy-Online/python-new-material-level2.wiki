@@ -131,6 +131,7 @@ car.start()  # prints "Inserting key in 2020 Honda Accord", "Starting Honda Acco
    - Paruoškite galutinę ataskaitą failo dokumente ir ekrane naudodami metodą `get_full_report` su visais surinktais ir apskaičiuotais duomenimis. 
 
 * Kavinės projektas:
+
   Sukurkite restorano meniu ir mokėjimo sistemą (konsolinės programos pagrindu):
   - Pirmiausia programa turėtų paklausti, ar staliukas rezervuotas/ne (nurodant savo vardą ir pavardę). Jei ne, paskirtų jums staliuką (yra tam 
     tikras skaičius vienviečių, dviviečių ar šeimyninių staliukų). Po to, kai stalas bus jums priskirtas, sistema turėtų parodyti, kiek yra laisvų stalų 
