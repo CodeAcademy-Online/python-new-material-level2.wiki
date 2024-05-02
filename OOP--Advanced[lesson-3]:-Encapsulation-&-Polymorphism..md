@@ -1,7 +1,7 @@
 ## Encapsulation
 
-Encapsulation is an essential aspect of object-oriented programming. Let’s explain encapsulation in plain words: **information hiding**. This means delimiting the internal interface and attributing from the external world.
-In Python, this can be achieved by using access modifiers to control the visibility of attributes and methods of a class.
+`Encapsulation` is an essential aspect of object-oriented programming. Let’s explain encapsulation in plain words: **information hiding**. This means delimiting the internal interface and attributing from the external world.
+In `Python`, this can be achieved by using access modifiers to control the visibility of attributes and methods of a class.
 
 For example, consider a simple class that represents a person with a name and age:
 
@@ -40,7 +40,7 @@ print(person.get_age())   # Output: 30
 
 ```
 
-By using the public methods provided by the `Person` class, we can **interact with the object in a controlled and predictable way, without needing to know the implementation details of the class**. This makes our code more modular and easier to maintain.
+By using the _public methods_ provided by the `Person` class, we can **interact with the object in a controlled and predictable way, without needing to know the implementation details of the class**. This makes our code more modular and easier to maintain.
 
 The benefits of information hiding are reducing system complexity and increasing robustness. Why? Because encapsulation limits the interdependencies of different software components.
 
@@ -48,7 +48,7 @@ The benefits of information hiding are reducing system complexity and increasing
 `Polymorphism` is the principle that one kind of thing can take a variety of forms. In the context of programming, this means that a single entity in a programming language can behave in multiple ways depending on the context. It’s similar to how a word like `express` can act as a verb in one sentence, a noun in another sentence, and an adjective in a third sentence. The sequence of letters on the page doesn’t change, but the meaning they add to the sentence is fundamentally different in each case. Likewise, in polymorphic programming languages, a single entity can act differently in different contexts.
 
 ### Operator Polymorphism
-Operator polymorphism, or operator overloading, means that one symbol can be used to perform multiple operations. One of the simplest examples of this is the addition operator `+`. Python’s addition operator works differently in relation to different `data types`. For example, if the `+` operates on two integers, the result is additive, returning the sum of the two integers: 
+`Operator polymorphism`, or operator `overloading`, means that one symbol can be used to perform multiple operations. One of the simplest examples of this is the addition operator `+`. Python’s addition operator works differently in relation to different `data types`. For example, if the `+` operates on two integers, the result is additive, returning the sum of the two integers: 
 
 ```python
 int_one = 10
@@ -126,15 +126,16 @@ In this example, the `Car` class inherits from the `Vehicle` class and **overrid
 
 * Task Nr.1:  
 
-   Nasa needs to calculate expenses for the new mission: using OOP principles implement Base and Space Shuttle classes.
+   Nasa needs to calculate expenses for the new mission: using OOP principles implement `Base` and `SpaceShuttle` classes.
    Create a simple calculator with: 
-   - Base class should give a functionality to know info about spacecraft (age, cost, year built, weight etc.. ).
+   - `Base` class should give a functionality to know info about spacecraft (age, cost, year built, weight etc.. ).
    - Through the main class you should be able to calculate the mission cost which includes: fuel cost (FUEL_COST x BURN_RATE (kg/mile) * 
      BURN_RATE_VARIABLE (2500 / orbit_height(in miles))) , average personals expenditures ( ppl x base_salary ).
    - Prepare the final report in the file document and on screen with a method `get_full_report` with all gathered and calculated data. 
 
 
-* Cafeteria project :
+* `Cafeteria` project :
+
   Create an `live` menu and payment system (a.k.a console program) :
   - First the program should ask if table was reserved/ not (Providing your full name) . And then if not would assign you a table (there is a specific 
     number single, double or family tables) . After table is assigned to you, system should show how many free tables are and how which are 
