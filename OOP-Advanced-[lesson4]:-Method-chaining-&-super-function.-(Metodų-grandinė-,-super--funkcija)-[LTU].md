@@ -143,7 +143,7 @@ Funkcija `super()` ypač naudinga dirbant su daugialypiu paveldėjimu ir padeda 
 
   Sukurkite klasę `Currency`, turinčią šias savybes:
 
-    - `code`: USD", "EUR", "GBP").
+    - `code`: "USD", "EUR", "GBP").
     - `amount` (suma)
     - `exchange_rate`
 
