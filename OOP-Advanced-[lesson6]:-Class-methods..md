@@ -1,11 +1,11 @@
 ## Class methods
 
-Python’s `classmethod()` function is a powerful tool that allows developers to **manipulate class-level data** in a clean and efficient way. With its ability to create _factory methods, alternative constructors, manage class-level state, and implement class-level operations_, `classmethod()` provides a flexible and elegant solution to many programming challenges. We will explore how to use `classmethod()` in Python to improve your code’s organization and readability. Using `classmethod()` will enhance your Python skills and make your code more efficient and maintainable.
+Python’s `classmethod` function (decorator) is a powerful tool that allows developers to **manipulate class-level data** in a clean and efficient way. With its ability to create _factory methods, alternative constructors, manage class-level state, and implement class-level operations_, `classmethod` provides a flexible and elegant solution to many programming challenges. We will explore how to use `classmethod` in Python to improve your code’s organization and readability. Using `classmethod` will enhance your Python skills and make your code more efficient and maintainable.
 
-### What is `classmethod()` in Python?
+### What is `classmethod` in Python?
 
-`classmethod()` is a built-in function in Python that is used to define a **method that operates on the class instead of the instance of the class**. It is used to create a method that **can be called directly on the class**, rather than on an instance of the class. This means that the method can be used to manipulate class-level data or perform operations that are not specific to any one instance of the class.
-The syntax of `classmethod()` is as follows:
+`classmethod` is a built-in function in Python that is used to define a **method that operates on the class instead of the instance of the class**. It is used to create a method that **can be called directly on the class**, rather than on an instance of the class. This means that the method can be used to manipulate class-level data or perform operations that are not specific to any one instance of the class.
+The syntax of `classmethod` is as follows:
 
 ```python
 class MyClass:
@@ -13,7 +13,7 @@ class MyClass:
     def my_class_method(cls, arg1: Any, arg2: Any, ...) -> cls
         # code here
 ```
-The `classmethod()` function is applied as a decorator to a method of a class. The first argument of a class method **is always the class itself**, represented by the parameter `cls`. This allows the method to access and modify class-level data.
+The `classmethod` function is applied as a decorator to a method of a class. The first argument of a class method **is always the class itself**, represented by the parameter `cls`. This allows the method to access and modify class-level data.
 
 Here's an example of a class method that calculates the area of a rectangle:
 
@@ -38,9 +38,9 @@ print(rectangle2.area())  # 4.0
 
 ```
 
-###  Why use `classmethod()`?
+###  Why use `classmethod`?
 
-The main benefit of using `classmethod()` is that it allows you to define methods that operate on the class itself, rather than on an instance of the class. This can be useful in a variety of situations, such as:
+The main benefit of using `classmethod` is that it allows you to define methods that operate on the class itself, rather than on an instance of the class. This can be useful in a variety of situations, such as:
 - **Creating factory methods**– `classmethods` can be used to create factory methods that create and return new instances of a class with a specific configuration:
 
 ```python
