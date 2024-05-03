@@ -158,7 +158,8 @@ Atributas `all_students` deklaruojamas kaip klasės lygmens sąrašas (list), ku
 
   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-3-3) 
 
-* Nr.4:   
+* Nr.4:
+   
   Sukurkite paprastą banko sąskaitos klasę `BankAccount` su šiomis specifikacijomis:
     - `BankAccount` klasė turi turėti atributą `balance`, kuris prasideda nuo `0`.
     - Ji turėtų turėti `instancijos` metodą `deposit`, kuris leistų pridėti sumą prie balanso.
@@ -172,6 +173,7 @@ Atributas `all_students` deklaruojamas kaip klasės lygmens sąrašas (list), ku
     [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-4-2)
 
 * Nr.5: 
+
   Sukurkite `SpaceStation` klasę su šiomis specifikacijomis:
    - `SpaceStation` klasė turi turėti atributą `astronauts`, kuris yra žodynų sąrašas(list of dictionaries). Kiekvienas žodynas reiškia astronautą ir 
      turi raktus, kuriuos sudaro šie elementai: `name`, `nationality` ir `mission_duration`.
@@ -188,6 +190,7 @@ Atributas `all_students` deklaruojamas kaip klasės lygmens sąrašas (list), ku
     [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-5) 
 
 * Nr.6:
+
   Sukurkite klasę, vaizduojančią bibliotekos sistemą. Bibliotekos sistema turi turėti knygų, kurias vartotojai gali pasiskolinti, kolekciją. Vartotojai 
   gali užsiregistruoti bibliotekos sistemoje, skolintis knygas ir jas grąžinti. Bibliotekos sistema turėtų sekti vartotojų pasiskolintų knygų ir turimų 
   knygų skaičių kiekvienos knygos egzempliorių.(Panaudokite klasės ir instancijos metodus)
