@@ -1,11 +1,11 @@
 ## Klasės metodai
 
-Python `classmethod()` funkcija yra galingas įrankis, leidžiantis kūrėjams švariai ir efektyviai **manipuliuoti klasės lygmens duomenimis**. Funkcija `classmethod()`, galinti kurti _factory metodus, alternatyvius konstruktorius, valdyti klasės lygio būseną ir įgyvendinti klasės lygio operacijas, suteikia galimybę lanksčiai ir elegantiškai spręsti daugelį programavimo uždavinių. Panagrinėsime, kaip naudoti `classmethod()` Pythone, kad pagerintumėte kodo organizavimą ir skaitomumą. Naudodami `classmethod()` patobulinsite savo "Python" įgūdžius, o jūsų kodas taps efektyvesnis ir lengviau prižiūrimas.
+Python `classmethod` funkcija yra galingas įrankis, leidžiantis kūrėjams švariai ir efektyviai **manipuliuoti klasės lygmens duomenimis**. Funkcija `classmethod`, galinti kurti _"factory" metodus, alternatyvius konstruktorius, valdyti klasės lygio būseną ir įgyvendinti klasės lygio operacijas, suteikia galimybę lanksčiai ir elegantiškai spręsti daugelį programavimo uždavinių. Panagrinėsime, kaip naudoti `classmethod` Python kalboje, kad pagerintumėte kodo organizavimą ir skaitomumą. Naudodami `classmethod` patobulinsite savo "Python" įgūdžius, o jūsų kodas taps efektyvesnis ir lengviau prižiūrimas.
 
-#### Kas yra `classmethod()` "Python"?
+#### Kas yra `classmethod` "Python"?
 
-`classmethod()` yra "Python" programoje integruota funkcija, naudojama **metodui, kuris veikia klasę, o ne klasės egzempliorių**, apibrėžti. Ji naudojama sukurti metodui, kuris **gali būti iškviestas tiesiogiai klasėje**, o ne klasės egzemplioriuje. Tai reiškia, kad metodas gali būti naudojamas klasės lygio duomenims tvarkyti arba operacijoms, kurios nėra būdingos kuriam nors vienam klasės egzemplioriui, atlikti.
-`klasėsmetodo()` sintaksė yra tokia:
+`classmethod` yra "Python" programoje integruota funkcija, naudojama **metodui, kuris veikia klasę, o ne klasės egzempliorių**, apibrėžti. Ji naudojama sukurti metodui, kuris **gali būti iškviestas tiesiogiai klasėje**, o ne klasės egzemplioriuje. Tai reiškia, kad metodas gali būti naudojamas klasės lygio duomenims tvarkyti arba operacijoms, kurios nėra būdingos kuriam nors vienam klasės egzemplioriui, atlikti.
+`classmethod` sintaksė yra tokia:
 
 ```python
 class MyClass:
@@ -13,7 +13,7 @@ class MyClass:
     def my_class_method(cls, arg1: Any, arg2: Any, ...) -> cls
         # code here
 ```
-Funkcija `classmethod()` taikoma kaip dekoratorius klasės metodui. Pirmasis klasės metodo argumentas **visada yra pati klasė**, išreikšta parametru `cls`. Tai leidžia metodui pasiekti ir keisti klasės lygio duomenis.
+Funkcija `classmethod` taikoma kaip dekoratorius klasės metodui. Pirmasis klasės metodo argumentas **visada yra pati klasė**, išreikšta parametru `cls`. **Tai leidžia metodui pasiekti ir keisti klasės lygio duomenis**.
 
 Štai klasės metodo, kuriuo apskaičiuojamas stačiakampio plotas, pavyzdys:
 
@@ -37,10 +37,10 @@ print(rectangle1.area())  # 12.0
 print(rectangle2.area())  # 4.0
 
 ```
-### Kodėl reikia naudoti `classmethod()`?
+### Kodėl reikia naudoti `classmethod`?
 
-Pagrindinis `classmethod()` naudojimo privalumas yra tas, kad jis leidžia apibrėžti metodus, kurie veikia pačią klasę, o ne klasės egzempliorių. Tai gali būti naudinga įvairiose situacijose, pvz:
-- **Gamybinių metodų kūrimas** - `classmethods` galima naudoti kuriant gamyklinius metodus, kurie sukuria ir grąžina naujus klasės egzempliorius su tam tikra konfigūracija:
+Pagrindinis `classmethod` naudojimo privalumas yra tas, kad jis leidžia apibrėžti metodus, kurie veikia pačią klasę, o ne klasės egzempliorių. Tai gali būti naudinga įvairiose situacijose, pvz:
+- *"Factory" metodų kūrimas** - `classmethods` galima naudoti kuriant 'factory' metodus, kurie sukuria ir grąžina naujus klasės egzempliorius su tam tikra konfigūracija:
 
 ```python
 import datetime
@@ -85,7 +85,7 @@ print(point.y)  # 4
 
 ```
 
-Šiame pavyzdyje klasės metodas `from_tuple()` veikia kaip **alternatyvus konstruktorius**, kuris sukuria naują `Point` egzempliorių iš `(x, y)` reikšmių tuple. Jis grąžina naują Point klasės egzempliorių.
+Šiame pavyzdyje klasės metodas `from_tuple()` veikia kaip **alternatyvus konstruktorius**, kuris sukuria naują `Point` egzempliorių iš `(x, y)` reikšmių `tuple`. Jis grąžina naują `Point` klasės egzempliorių.
 
 - Klasės lygmens būsenos valdymas** - klasės lygmens būsenai valdyti galima naudoti `klasės metodus`. Tai reiškia, kad galite apibrėžti metodą, kuris keičia arba kreipiasi į kintamąjį, kuris yra bendras visiems klasės egzemplioriams:
 
@@ -138,41 +138,46 @@ print(Student.get_highest_grade().name)  # Jane
 print(Student.get_lowest_grade().name)  # Alice
 
 ```
-Atributas `all_students` deklaruojamas kaip klasės lygmens sąrašas, kuriame yra objektai `Student`. `Student` egzempliorių atributas name deklaruojamas kaip eilutė, o atributas grade - kaip kintamasis. Klasės metodai `get_highest_grade` ir `get_lowest_grade` grąžina "Student`" objektą, turintį atitinkamai aukščiausią ir žemiausią įvertinimą. `Student1`, `Student2` ir `Student3` egzemplioriai yra aiškiai anotuoti su `Student` klase.
+Atributas `all_students` deklaruojamas kaip klasės lygmens sąrašas (list), kuriame yra objektai `Student`. `Student` egzempliorių atributas `name` deklaruojamas kaip eilutė (string), o atributas `grade` - kaip kintamasis. Klasės metodai `get_highest_grade` ir `get_lowest_grade` grąžina "Student`" objektą, turintį atitinkamai aukščiausią ir žemiausią įvertinimą. `Student1`, `Student2` ir `Student3` egzemplioriai yra aiškiai anotuoti su `Student` klase.
 
 ## Pratimai: 
 
-1) Sukurkite klasės metodą, grąžinantį duoto skaičiaus **faktorių**.
+* Nr.1:  
+  Sukurkite klasės metodą, grąžinantį duoto skaičiaus **faktorialą**.
 
-   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-1-3) 
+  [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-1-3) 
 
 
-2) Sukurkite klasės metodą, grąžinantį duotos eilutės **atvirkštinę eilutę**.
+* Nr.2: 
+  Sukurkite klasės metodą, grąžinantį duotos eilutės (string) **atvirkštinę eilutę**.
 
-   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-2) 
+  [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-2) 
 
-3) Sukurkite klasės metodą, kuris grąžintų** pirminių skaičių sąrašą** iki duoto skaičiaus.
+* Nr.3:  
+  Sukurkite klasės metodą, kuris grąžintų** pirminių skaičių sąrašą** iki duotojo skaičiaus.
 
-   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-3-3) 
+  [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-3-3) 
 
-4) Sukurkite paprastą banko sąskaitos klasę `BankAccount` su šiomis specifikacijomis:
+* Nr.4:   
+  Sukurkite paprastą banko sąskaitos klasę `BankAccount` su šiomis specifikacijomis:
     - `BankAccount` klasė turi turėti atributą `balance`, kuris prasideda nuo `0`.
-    - Ji turėtų turėti instance metodą `deposit`, kuris leistų pridėti sumą prie balanso.
-    - Ji turėtų turėti instance metodą `withdraw`, leidžiantį paimti sumą iš likučio. Jei likutis yra mažesnis už išėmimo sumą, 
+    - Ji turėtų turėti `instancijos` metodą `deposit`, kuris leistų pridėti sumą prie balanso.
+    - Ji turėtų turėti `instancijos` metodą `withdraw`, leidžiantį paimti sumą iš likučio. Jei likutis yra mažesnis už išėmimo sumą, 
       išspausdinkite pranešimą "Insufficient funds" (lėšų nepakanka).
-    - Pridėkite klasės metodą `from_balance`, kuris kaip argumentą priima pradinį likutį ir grąžina naują `BankAccount` instance su šiuo pradiniu 
+    - Pridėkite klasės metodą `from_balance`, kuris kaip argumentą priima pradinį likutį ir grąžina naują `BankAccount` instanciją su šiuo pradiniu 
       likučiu.
-    - Pridėkite statinį metodą `transfer`, kuris kaip argumentus priima du `BankAccount` instance ir sumą. Jis turėtų paimti sumą iš pirmosios 
+    - Pridėkite statinį metodą `transfer`, kuris kaip argumentus priima dvi `BankAccount` instancijas ir sumą. Jis turėtų paimti tą sumą iš pirmosios 
       sąskaitos ir pervesti ją į antrąją sąskaitą.
 
     [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-4-2)
 
-5) Sukurkite `SpaceStation` klasę su šiomis specifikacijomis:
-   - `SpaceStation` klasė turi turėti atributą `astronauts`, kuris yra žodynų sąrašas. Kiekvienas žodynas reiškia astronautą ir turi 
-     raktus, kuriuos sudaro šie elementai: `name`, `nationality` ir `mission_duration`.
-   - Ji turėtų turėti instance metodą `add_astronaut`, kuris priima `name`, `nationality` ir `mission_duration` ir sukuria naują astronautų žodyną, 
+* Nr.5: 
+  Sukurkite `SpaceStation` klasę su šiomis specifikacijomis:
+   - `SpaceStation` klasė turi turėti atributą `astronauts`, kuris yra žodynų sąrašas(list of dictionaries). Kiekvienas žodynas reiškia astronautą ir 
+     turi raktus, kuriuos sudaro šie elementai: `name`, `nationality` ir `mission_duration`.
+   - Ji turėtų turėti instancijos metodą `add_astronaut`, kuris priima `name`, `nationality` ir `mission_duration` ir sukuria naują astronautų žodyną, 
      ir įtraukia jį į astronautų sąrašą.
-   - Jis turėtų turėti instance metodą `find_astronaut`, kuris priima `name` ir grąžina astronautų žodyną su šiuo `name` arba 
+   - Jis turėtų turėti instancijos metodą `find_astronaut`, kuris priima `name` ir grąžina astronautų žodyną su šiuo `name` arba 
      `None`, jei toks astronautas nerastas.
    - Pridėkite klasės metodą `from_astronaut_list`, kuris priima astronautų sąrašą (kiekvienas iš jų pateikiamas kaip žodynas) ir grąžina naują 
      `SpaceStation` egzempliorių su tais astronautais.
@@ -182,11 +187,12 @@ Atributas `all_students` deklaruojamas kaip klasės lygmens sąrašas, kuriame y
 
     [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-5) 
 
-6) Sukurkite klasę, vaizduojančią bibliotekos sistemą. Bibliotekos sistema turi turėti knygų, kurias vartotojai gali pasiskolinti, kolekciją. Vartotojai 
-   gali užsiregistruoti bibliotekos sistemoje, skolintis knygas ir jas grąžinti. Bibliotekos sistema turėtų sekti vartotojų pasiskolintų knygų ir turimų 
-   knygų skaičių kiekvienos knygos egzempliorių.
+* Nr.6:
+  Sukurkite klasę, vaizduojančią bibliotekos sistemą. Bibliotekos sistema turi turėti knygų, kurias vartotojai gali pasiskolinti, kolekciją. Vartotojai 
+  gali užsiregistruoti bibliotekos sistemoje, skolintis knygas ir jas grąžinti. Bibliotekos sistema turėtų sekti vartotojų pasiskolintų knygų ir turimų 
+  knygų skaičių kiekvienos knygos egzempliorių.(Panaudokite klasės ir instancijos metodus)
 
-   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-6) 
+  [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-6) 
 
 
 ## 🌐 Papildomas skaitymas (arba žiūrėjimas 📺 ):
