@@ -1,58 +1,58 @@
-# Flask programavimo kalbos mikro web aplikacijų karkasas
+# Flask - Web Framework'as 
 
-Flask yra lengvai išmokstamas ir lankstus Python programavimo kalbos mikro web aplikacijų kūrimo karkasas. Tai populiari biblioteka, leidžianti kurti internetines aplikacijas. Flask pasižymi paprasta sintakse ir galingais įrankiais, leidžiančiais kurti įvairias internetines aplikacijas, pradedant nuo paprastų tinklalapių iki sudėtingų API sistemų. Šiandien savo pirmąjį puslapį sukursime ir mes!
+Flask yra internetinis karkasas „Python“ programavimo kalbai. Tai yra populiarus ir dažnai pasirenkamas karkastas kurti internetinius programėles su minimaliu kodu ir greitai paleisti. Flask išsiskiria savo paprasta sintakse ir galingomis įrankių rinkinio galimybėmis, leidžiančiomis kūrėjams kurti įvairias internetines programėles nuo paprastų tinklalapių iki sudėtingų API sistemų.
 
-## Sukurkime pirmąją Flask programą!
+## Sukurkim aplikaciją
 
-### 1 žingsnis: Įdiekite Flask
+### Žingsnis 1: Įdiekite Flask
 
-Prieš pradedant, įsitikinkite, kad jūsų sistemoje įdiegta Python. Flask galite įdiegti naudodami pip, Python package managerį. Atidarykite terminalą arba komandinę eilutę ir įvykdykite šią komandą:
+Prieš pradedant, įsitikinkite, kad jūsų sistemoje įdiegta „Python“ kalba. „Flask“ galite įdiegti naudodami „pip“, „Python“ paketų tvarkyklę. Atidarykite terminalą arba komandinę eilutę ir paleiskite šią komandą:
 
 ```bash
 pip install Flask
 ```
 
-### 2 žingsnis: Suformuokite savo projektą
+### Žingsnis 2: Paruoškite savo projektą
 
-Sukurkite naują katalogą savo Flask projektui. Šiame kataloge sukurkite Python skripto failą. Pavadinkime jį `app.py`.
+Sukurkite naują aplanką savo „Flask“ projektui. Šiame kataloge sukūrkite „Python“ skripto failą. Pavadinkime jį app.py.
 
-### 3 žingsnis: Sukurkite savo Flask aplikaciją
+### Žingsnis 3: Parašykite savo Flask programėlę
 
-Atidarykite katalogą ir pasirinkite jame `app.py` failą. Parašykime šį kodą:
+Atidarykite app.py teksto redaktoriuje ir parašykite šį kodą:
 
 ```
 from flask import Flask
 
-# Create an instance of the Flask class
-app: Flask = Flask(__name__)
+# Sukurkite „Flask“ klasės pavyzdį
+app = Flask(__name__)
 
-# Define a route for the root URL ("/")
+# Apibrėžkite maršrutą pagrindiniam URL ("/")
 @app.route('/')
-def hello() -> str:
-    return 'Hello, World! This is my first Flask application.'
+def hello():
+    return 'Labas, pasauli! Tai mano pirmoji „Flask“ programėlė.'
 
-# Run the application
+# Paleiskite programėlę
 if __name__ == '__main__':
     app.run(debug=True)
 ```
 
 Šiame kode:
 
-- Importuojame Flask klasę iš Flask paketo.
-- Inicilizuojame Flask aplikaciją ir priskiriame ją kintamajam `app`.
-- Nustatome maršrutą pagrindiniam URL ("/") naudodami `@app.route` dekoratorių. Kai vartotojas pasiekia pagrindinį URL, vykdoma `hello()` funkcija.
-- `hello()` funkcija grąžina paprastą pranešimą.
-- Naudojame `app.run()` paleisti programą. Nustatant `debug=True`, įgalinamas debuginimo režimas, kuris suteikia naudingus klaidų pranešimus, jei kažkas nepavyksta.
+* Importuojame „Flask“ klasę iš „Flask“ paketo.
+* Sukuriame „Flask“ klasės objektą ir priskiriame jį kintamajam app.
+* Apibrėžiame maršrutą pagrindiniam URL ("/") naudodami @app.route dekoratorių. Kai vartotojas pasiekia pagrindinį URL, vykdoma hello() funkcija.
+* hello() funkcija grąžina paprastą pranešimą.
+* Naudokite app.run() paleisti programėlę. Nustatant debug=True, įgalinamas derinimo režimas, kuris suteikia naudingus klaidų pranešimus, jei aplikacijoje yra klaidų
 
-### 4 žingsnis: Paleiskite savo Flask aplikaciją
+### Žingsnis 4: Paleiskite savo Flask programėlę
 
-Atidarykite terminalą arba komandinę eilutę, eikite į katalogą, kuriame yra jūsų `app.py` failas, ir atlikite šią komandą:
+Atidarykite terminalą arba komandinę eilutę, eikite į katalogą, kuriame yra jūsų app.py failas, ir paleiskite šią komandą:
 
-```bash
+```
 python app.py
 ```
 
-Turėtumėte pamatyti panašią išvestį:
+Turėtumėte pamatyti panašų į šį terminalo išvestį:
 
 ```
  * Serving Flask app 'app'
@@ -67,52 +67,39 @@ Press CTRL+C to quit
 127.0.0.1 - - [09/Mar/2024 09:09:36] "GET /favicon.ico HTTP/1.1" 404 -
 ```
 
-Tai nurodo, kad jūsų Flask programa veikia vietiniame kompiuteryje.
+Tai nurodo, kad jūsų Flask programėlė veikia vietiniame kompiuteryje.
 
-### 5 žingsnis: Pasiekti savo Flask aplikaciją
+### Žingsnis 5: Pasiekite savo Flask programėlę
 
-Atidarykite interneto naršyklę ir įveskite šį URL į adresų juostą:
+Atidarykite interneto naršyklę ir įveskite šią URL adresų juostą:
 
-```
 http://127.0.0.1:5000/
-```
 
-Turėtumėte matyti pranešimą "Labas, Pasauli! Tai mano pirmoji Flask programa." naršyklėje.
+Turėtumėte pamatyti pranešimą 'Labas, pasauli! Tai mano pirmoji „Flask“ programėlė.' rodomą naršyklėje.
 
-Sveikiname! Jūs sėkmingai sukūrėte ir paleidote savo pirmąją Flask aplikaciją.
+Sveikinu! Jūs sėkmingai sukūrėte ir paleidote savo pirmąją Flask programėlę.
 
-Pradinis aplikacijos kodas gali būti patobulintas static type’inimu:
 
-```python
-from flask import Flask
-from flask import Response
+## Užduotys:
+Pastaba: Kadangi kitame pamokoje neįtrauksime užduočių, prašome sukurti atskirą „Python“ failą, pavadintą exercise_app.py, specifiškai šioms užduotims. Taip išlaikysime pagrindinį app.py failą tvarkingą ir sutelktą ties pamokos turiniu.
 
-# Create an instance of the Flask class
-app: Flask = Flask(__name__)
+### Užduotis 1: Prisitaikymas prie Flask programėlės
 
-# Define a route for the root URL ("/")
-@app.route('/')
-def hello() -> Response:
-    return 'Labas, Pasauli! Tai mano pirmoji Flask programa.'
+Nusikopijuokite iš app.py esamą maršrutą ("/") į exercise_app.py ir modifikuokite taip, kad būtų rodomas pritaikytas pranešimas įtraukiant jūsų vardą. Pavyzdžiui, pranešimas galėtų būti "Labas, [Jūsų Vardas]! Sveiki atvykę į mano Flask programėlę."
 
-# Run the application
-if __name__ == '__main__':
-    app.run(debug=True)
-```
+Atlikę šią modifikaciją, paleiskite programėlę ir patikrinkite maršrutą naršyklėje, kad pamatytumėte pritaikytą pranešimą.
 
-## Užduotys
-### Pratimas 1: Flask programos adaptavimas
+Pamėginkite paeksperimentuoti su duomenų perdavimu.
 
-Modifikuoti esamą Flask programą (app.py), kad esamasis maršrutas ("/") rodytų pranešimą su studento vardu ir pavarde. 
+### Užduotis 2: Flask derinimo režimas
+Eksperimentuokite su „Flask“ derinimo režimu sąmoningai įvedę klaidą į exercise_app.py failą. Pavyzdžiui, galite modifikuoti hello() funkciją, kad ji grąžintų nenurodytą kintamąjį. Paleiskite programą su įjungtu derinimo režimu (debug=True) ir nukopijuokite klaidos pranešimą, kurį suteikia Flask. Kuri pranešimo eilutė rodo tikslią klaidą programoje? 
 
-### Pratimas 2: Flask debug režimas
+Pamatę klaidos pranešimą, ištaisykite klaidą ir vėl paleiskite programą, įsitikinkite, kad ji veikia be jokių problemų.
 
-Sąmoningai palikite klaidą app.py faile ir išjunkit derinimo režimą. Pavyzdžiui, galite pakeisti hello() funkciją taip, kad ji grąžintų neapibrėžtą kintamąjį. Paleidus programą su įjungtu derinimo režimu (debug=True), stebėti Flask suteiktą klaidos pranešimą. Išsiaiškinkite, kas atsitiks jei išjunksite debug rėžimą? 
+### Užduotis 3: Supratimas apie Flask maršrutus
 
-### Pratimas 3: Flask maršrutai
+Sukurkite maršrutą URL adresui "/about", kuris grąžintų pranešimą "Tai yra Apie puslapis."
 
-Tobulinti pateiktą Flask programą (app.py), įtraukiant du papildomus maršrutus:
+Sukurkite maršrutą URL adresui "/contact", kuris grąžintų pranešimą "Susisiekite su mumis: jūsų@paštas.com".
 
-Sukurti maršrutą adresui "/apie", kuris grąžina pranešimą "Tai yra Apie puslapis."
-
-Sukurti maršrutą adresui "/kontaktai", kuris grąžina pranešimą "Susisiekite su mumis el. paštu: jūsų@elpaštas.com".
+Po modifikavimo exercise_app.py failo, paleiskite programą ir patikrinkite kiekvieną maršrutą naršyklėje, įsitikinkite, kad jie veikia teisingai.
