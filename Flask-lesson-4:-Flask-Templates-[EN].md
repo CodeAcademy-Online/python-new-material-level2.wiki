@@ -50,12 +50,12 @@ index.html file
 Now let's go back to app.py and present this template using render_template. The main purpose of the render_template function is to open the specified HTML template and replace all the variables or data specified in the template with the provided values. In this case, we have the following code:
 
 ```
-from flask import Flask, render_template
+from flask import Flask, render_template, Response
 
-app = Flask(__name__)
+app: Flask = Flask(__name__)
 
 @app.route('/')
-def index():
+def index() -> Response
     return render_template('index.html', name='Jonas')
 
 if __name__ == '__main__':
@@ -92,7 +92,7 @@ posts = [
 ]
 
 @app.route('/')
-def index():
+def index() -> Response:
     return render_template('index.html', name='Jonas', posts=posts)
 ```
 
