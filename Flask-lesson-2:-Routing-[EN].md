@@ -113,10 +113,21 @@ if __name__ == '__main__':
 
 **Note**: As we won't include exercises in the next lesson, please create a separate Python file named exercise_app.py specifically for these exercises. This will keep the main app.py file clean and focused on the lesson content.
 
-### Exercise 1: Defining Routes in Flask
+### Exercise 1:
 
-Exercise: Modify the Flask application (app.py) to include a route that accepts variable paths for product categories. For example, create a route that responds to URLs like "/products/electronics", "/products/clothing", etc., and returns a message indicating the selected product category. Test the newly defined route by accessing different product category URLs in your browser.
+Create a Flask application that defines the following routes:
 
-### Exercise 2: More Dynamic Routes in Flask
+* Route / (homepage): Display a welcome message or introduction to your website.
+* Route /about: Display information about your website or yourself.
+* Route /contact: Display contact information or a contact form.
 
-Exercise: Enhance the existing Flask application (exercise_app.py) by creating a dynamic route for user profiles. Modify the profile() function to accept a username as a parameter in the URL and display a personalized greeting message with that name. Additionally, display a list of hobbies associated with each user. Use a dictionary to store user profiles and their corresponding hobbies.
+### Exercise 2
+
+Enhance the Flask application from Exercise 1 to include the following dynamic routes:
+
+* Route /user/<username>: Display a personalized greeting message to the user whose username is provided in the URL.
+* Route /product/<product_id>: Display information about a specific product identified by its product ID.
+
+For /user/<username>, you can use a dictionary to map usernames to corresponding profile information (e.g., name, email, bio).
+ 
+For /product/<product_id>, you can use a similar dictionary to map product IDs to product details (e.g., name, description, price).
