@@ -15,13 +15,12 @@ We define a route using the `@app.route()` decorator.
 `@app.route` is a decorator used in Flask to associate URL routes with functions. When you use the `@app.route` decorator above a function, you specify which URL route should be associated with that function. For example:
 
 ```python
-from flask import Flask
-from flask import Response
+from flask import Flask, Response
 
 app: Flask = Flask(__name__)
 
 @app.route('/first/')
-def first_page():
+def first_page() -> Response:
     return 'My first page'
 
 if __name__ == '__main__':
@@ -39,7 +38,7 @@ from flask import Response
 app: Flask = Flask(__name__)
 
 @app.route('/')
-def first_page():
+def first_page() -> Response:
     return 'My first page'
 
 if __name__ == '__main__':
@@ -52,7 +51,7 @@ We can also add an additional route, for example:
 
 ```python
 @app.route('/profile')
-def profile():
+def profile() -> Response:
     return 'Profile page of ...'
 ```
 
@@ -99,11 +98,11 @@ from flask import Response
 app: Flask = Flask(__name__)
 
 @app.route('/')
-def first_page():
+def first_page() -> Response:
     return 'My first page'
 
 @app.route('/profile/<name>')
-def profile(name):
+def profile(name) -> Response:
     return f'Profile page of... {name}'
 
 if __name__ == '__main__':
