@@ -22,15 +22,14 @@ Create a new directory for your Flask project. Inside this directory, create a P
 
 Open `app.py` in a text editor and write the following code:
 
-```python
-from flask import Flask
+```from flask import Flask
 
 # Create an instance of the Flask class
-app = Flask(__name__)
+app: Flask = Flask(__name__)
 
 # Define a route for the root URL ("/")
 @app.route('/')
-def hello():
+def hello() -> str:
     return 'Hello, World! This is my first Flask application.'
 
 # Run the application
@@ -50,7 +49,7 @@ In this code:
 
 Open your terminal or command prompt, navigate to the directory where your `app.py` file is located, and run the following command:
 
-```bash
+```
 python app.py
 ```
 
