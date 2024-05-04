@@ -1,3 +1,5 @@
+# Routing
+
 ## What is routing?
 
 Routing in Flask is the process where you define how the server of the application should respond to various HTTP requests such as "GET", "POST", "PUT", "DELETE", etc. In this lesson, we will focus on GET requests.
@@ -19,7 +21,7 @@ from flask import Response
 app: Flask = Flask(__name__)
 
 @app.route('/first/')
-def first_page() -> Response:
+def first_page():
     return 'My first page'
 
 if __name__ == '__main__':
@@ -37,7 +39,7 @@ from flask import Response
 app: Flask = Flask(__name__)
 
 @app.route('/')
-def first_page() -> Response:
+def first_page():
     return 'My first page'
 
 if __name__ == '__main__':
@@ -50,7 +52,7 @@ We can also add an additional route, for example:
 
 ```python
 @app.route('/profile')
-def profile() -> Response:
+def profile():
     return 'Profile page of ...'
 ```
 
@@ -62,7 +64,7 @@ Flask also allows creating dynamic routes that accept parameters in the URL. Thi
 
 ```python
 @app.route('/profile/<name>')
-def profile(name) -> Response:
+def profile(name):
     return f'Profile page of... {name}'
 ```
 
@@ -97,11 +99,11 @@ from flask import Response
 app: Flask = Flask(__name__)
 
 @app.route('/')
-def first_page() -> Response:
+def first_page():
     return 'My first page'
 
 @app.route('/profile/<name>')
-def profile(name) -> Response:
+def profile(name):
     return f'Profile page of... {name}'
 
 if __name__ == '__main__':
@@ -112,20 +114,10 @@ if __name__ == '__main__':
 
 **Note**: As we won't include exercises in the next lesson, please create a separate Python file named exercise_app.py specifically for these exercises. This will keep the main app.py file clean and focused on the lesson content.
 
-### Exercise 1: Understanding Routing in Flask
-
-Objective: Understand the concept of routing in Flask and its role in handling HTTP requests.
-
-Exercise: Explain in your own words what routing means in Flask and how it facilitates communication between clients (e.g., web browsers) and servers. Additionally, describe the significance of GET requests in this context and provide an example scenario where a GET request is made.
-
-### Exercise 2: Defining Routes in Flask
-
-Objective: Practice defining routes with variable paths in Flask, allowing for more flexible and dynamic URL handling.
+### Exercise 1: Defining Routes in Flask
 
 Exercise: Modify the Flask application (app.py) to include a route that accepts variable paths for product categories. For example, create a route that responds to URLs like "/products/electronics", "/products/clothing", etc., and returns a message indicating the selected product category. Test the newly defined route by accessing different product category URLs in your browser.
 
-### Exercise 3: More Dynamic Routes in Flask
+### Exercise 2: More Dynamic Routes in Flask
 
-Objective: Practice creating dynamic routes in Flask using simple data manipulation techniques without the need for external databases or APIs.
-
-Exercise: Enhance the existing Flask application (exercise_app.py) by creating a dynamic route for user profiles. Modify the profile() function to accept a username as a parameter in the URL and display a personalized greeting message with that name. Additionally, displays a list of hobbies associated with each user. Use a dictionary to store user profiles and their corresponding hobbies.
+Exercise: Enhance the existing Flask application (exercise_app.py) by creating a dynamic route for user profiles. Modify the profile() function to accept a username as a parameter in the URL and display a personalized greeting message with that name. Additionally, display a list of hobbies associated with each user. Use a dictionary to store user profiles and their corresponding hobbies.
