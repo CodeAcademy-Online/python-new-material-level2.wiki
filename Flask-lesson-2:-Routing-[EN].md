@@ -85,11 +85,11 @@ As you can see, we display the parameter obtained from the URL.
 
 ## Summary
 
- „Flask“ maršrutizavimo sistema leidžia lengvai valdyti aplikacijos navigaciją ir pritaikyti turinį vartotojui. Naudodami @app.route dekoratorių, galime greitai sukurti skirtingus bei dinaminius URL adresus.
+In summary, Flask's routing system allows easy management of application navigation and customization of content for the user. By using the `@app.route` decorator, we can quickly create mappings between URLs and functions, thereby facilitating the development of web applications.
 
-Ši struktūra padeda palaikyti tvarkingą ir lengvai suprantamą kodą, todėl jis lengviau peržiūrimas ir palaikomas, nes visi maršrutai ir funkcijų veiksmai aiškiai apibrėžti.
+This structure helps maintain clean and accessible code, making it easier to review and maintain, as all the routes of the functions' actions are clearly defined.
 
-**Pamokos kodas:**
+**Full lesson code:**
 
 ```python
 from flask import Flask
@@ -109,25 +109,25 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
-## Užduotys
+## Exercises
 
-**Pastaba**: Kadangi kitojepamokoje nebus įtrauktos užduotys, prašome sukurti atskirą „Python“ failą, pavadintą exercise_app.py, skirtą būtent šioms užduotims. Tai išlaikys pagrindinį failą app.py tvarkingą ir sutelktą ties pamokos turiniu.
+**Note**: As we won't include exercises in the next lesson, please create a separate Python file named exercise_app.py specifically for these exercises. This will keep the main app.py file clean and focused on the lesson content.
 
-### Užduotis 1:
+### Exercise 1:
 
-Sukurkite Flask programą, kuri apibrėžia šiuos maršrutus:
+Create a Flask application that defines the following routes:
 
-* Maršrutas / (titulinis puslapis): Atvaizduoti sveikinimo pranešimą arba įvadinę informaciją apie jūsų svetainę.
-* Maršrutas /about: Atvaizduoti informaciją apie jūsų svetainę arba apie save.
-* Maršrutas /contact: Atvaizduoti kontaktinę informaciją arba kontaktų formą.
+* Route / (homepage): Display a welcome message or introduction to your website.
+* Route /about: Display information about your website or yourself.
+* Route /contact: Display contact information or a contact form.
 
-### Užduotis 2
+### Exercise 2
 
-Pataikykite Flask programą iš Užduoties 1, kad įtrauktumėte šiuos dinaminius maršrutus:
+Enhance the Flask application from Exercise 1 to include the following dynamic routes:
 
-* Maršrutas /user/<username>: Atvaizduoti asmenišką sveikinimo žinutę vartotojui, kurio vartotojo vardas pateikiamas URL adresu.
-* Maršrutas /product/<product_id>: Atvaizduoti informaciją apie konkretų produktą, identifikuotą pagal jo produkto ID.
+* Route /user/<username>: Display a personalized greeting message to the user whose username is provided in the URL.
+* Route /product/<product_id>: Display information about a specific product identified by its product ID.
 
-Dėl /user/<username>, galite naudoti žodyną, kuriame vartotojo vardai susiejami su atitinkama profilio informacija (pvz., vardas, el. paštas, bio).
-
-Dėl /product/<product_id>, galite naudoti panašų žodyną, kuriame produkto ID susiejami su produkto detalėmis (pvz., pavadinimas, aprašymas, kaina).
+For /user/<username>, you can use a dictionary to map usernames to corresponding profile information (e.g., name, email, bio).
+ 
+For /product/<product_id>, you can use a similar dictionary to map product IDs to product details (e.g., name, description, price).
