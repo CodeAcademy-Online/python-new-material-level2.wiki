@@ -230,3 +230,26 @@ If applying HTML from the above section with CSS from this section, you should g
 HTML and CSS are fundamental technologies for web development. HTML provides the structure and content of web pages, while CSS enhances their visual appearance. By combining HTML with Flask's routing system, you can create dynamic and visually appealing web applications.
 
 Feel free to experiment with different HTML elements and CSS properties to customize the appearance of your Flask templates!
+
+## Exercise 1:
+
+Create an HTML document using any text editor or IDE of your choice. Experiment with different HTML elements to create a simple webpage. Your webpage should include:
+
+* A heading with the title of your choice.
+* Several paragraphs of text describing a topic of interest to you.
+* An image related to your chosen topic.
+* A list containing at least three items.
+
+## Exercise 2:
+
+Take the HTML document created in Exercise 1 and apply CSS styles to enhance its visual appearance. Experiment with different CSS properties to customize the following aspects:
+
+* Font styles (e.g., size, family, weight)
+* Background color or image
+* Text color
+* Margins and padding
+* Alignment of elements
+
+## Exercise 3:
+
+Take a look at the project we had as an example in a lesson. Can you add more features to it? Perhaps another section and etc. Feel free to experiment!
