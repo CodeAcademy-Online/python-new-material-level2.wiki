@@ -318,6 +318,3 @@ Can be used with content from previous exercise:
 * Create child templates for different pages (e.g., home page, profile page) that inherit from the base template.
 * Override specific sections (e.g., title, content) in the child templates as needed.
 * Test by rendering different child templates and ensure that common elements are inherited correctly.
-
-### Exercise 4:
-Re-create the portfolio website using Flask and Templates. Use inheritance. Make it use template inheritance so it wouldn't use the same code in different files - https://github.com/MantsSk/CA_PTUA10/tree/master/PortfolioMultiPageFIXITPLS
