@@ -20,18 +20,18 @@ Sukurkite naują katalogą savo Flask projektui. Šiame kataloge sukurkite Pytho
 
 Atidarykite katalogą ir pasirinkite jame `app.py` failą. Parašykime šį kodą:
 
-```python
+```
 from flask import Flask
 
-# Inicilizuojame Flask aplikaciją
-app = Flask(__name__)
+# Create an instance of the Flask class
+app: Flask = Flask(__name__)
 
-# Nustatome maršrutą pagrindiniam URL ("/")
+# Define a route for the root URL ("/")
 @app.route('/')
-def hello():
-    return 'Labas, Pasauli! Tai mano pirmoji Flask programa.'
+def hello() -> str:
+    return 'Hello, World! This is my first Flask application.'
 
-# Programos paleidimas
+# Run the application
 if __name__ == '__main__':
     app.run(debug=True)
 ```
