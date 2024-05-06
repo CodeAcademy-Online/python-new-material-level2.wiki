@@ -1,5 +1,3 @@
-# Testing [lesson 2]: unittest
-
 In this lesson we will be learning how to use a Python library to help us run our test
 suites (collections of tests). We will first consider `unittest` as it's the oldest
 Python testing library out there, is prevalent in many projects, and is built into
