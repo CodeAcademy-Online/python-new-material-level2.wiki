@@ -378,17 +378,17 @@ Write at least 2 tests for each method for the class `Rectangle`.
 
 ```python
 class Rectangle:
-    def __init__(self, width, height):
+    def __init__(self, width: float, height: float):
         self.width = width
         self.height = height
 
-    def get_area(self):
+    def get_area(self) -> float:
         return self.width * self.height
 
-    def set_width(self, width):
+    def set_width(self, width: float) -> None:
         self.width = width
 
-    def set_height(self, height):
+    def set_height(self, height: float) -> None:
         self.height = height
 ```
 
