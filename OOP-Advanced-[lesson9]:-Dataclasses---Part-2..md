@@ -130,7 +130,7 @@ It's worth noting that when inheriting from a dataclass, any fields defined in t
 
 
    `Shelter` class:
-   - Holds a list of Animal objects.
+   - Holds a list of `Animal` objects.
    
    Provides methods for:
    - `add_animal` (self, animal: Animal): Adds a new Animal to the shelter.
