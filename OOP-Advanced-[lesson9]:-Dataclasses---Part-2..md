@@ -96,7 +96,7 @@ class Employee(Person):
     department: str
 
 ```
-In the above code, we define a Person dataclass with two fields: name and age. We then define an Employee dataclass that inherits from Person and adds two additional fields: id and department. When we create an instance of the Employee class, it will have all four fields (name, age, id, and department).
+In the above code, we define a `Person` dataclass with two fields: name and age. We then define an Employee dataclass that inherits from Person and adds two additional fields: id and department. When we create an instance of the Employee class, it will have all four fields (name, age, id, and department).
 
 Here is an example of creating an instance of the Employee class:
 
