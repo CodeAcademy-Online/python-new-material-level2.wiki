@@ -1,3 +1,94 @@
+## OOP Advanced [lesson9]: Dataclasses Part 2.
+
+from dataclasses import dataclass
+from datetime import date
+
+
+@dataclass
+class Animal:
+    id: int
+    name: str
+    species: str
+    breed: str = None  # Optional, defaults to None
+    age: int = None  # Optional, defaults to None
+    available: bool = True  # Optional, defaults to True (available for adoption)
+    description: str = ""  # Optional, defaults to empty string
+    special_needs: str = ""  # Optional, defaults to empty string
+    adoption_fee: float = 0.0  # Optional, defaults to 0
+
+
+@dataclass
+class Adoption:
+    animal_id: int
+    adopter_name: str
+    adoption_date: date
+
+
+@dataclass
+class Shelter:
+    animals: list[Animal] = []
+    adoptions: list[Adoption] = []  # Track adoptions
+
+    def add_animal(self, animal: Animal) -> None:
+        self.animals.append(animal)
+
+    def remove_animal(self, animal_id: int) -> None:
+        for i, animal in enumerate(self.animals):
+            if animal.id == animal_id:
+                self.animals.pop(i)
+                return
+        raise ValueError(f"Animal with ID {animal_id} not found in the shelter")
+
+    def adopt_animal(self, animal_id: int, adopter_name: str) -> None:
+        for animal in self.animals:
+            if animal.id == animal_id and animal.available:
+                animal.available = False
+                self.adoptions.append(Adoption(animal_id, adopter_name, date.today()))
+                return
+        raise ValueError(f"Animal with ID {animal_id} not found or unavailable for adoption")
+
+    def get_available_animals(self) -> list[Animal]:
+        return [animal for animal in self.animals if animal.available]
+
+    def search_animals(self, query: str) -> list[Animal]:
+        query = query.lower()  # Make search case-insensitive
+        return [animal for animal in self.animals if query in animal.name.lower() or query in animal.species.lower() or (animal.breed and query in animal.breed.lower())]
+
+
+# Example Usage
+shelter = Shelter()
+
+# Create some animals
+animal1 = Animal(id=1, name="Max", species="Dog", breed="Labrador Retriever", age=2, description="Energetic and playful", special_needs="None")
+animal2 = Animal(id=2, name="Luna", species="Cat", description="Playful and affectionate", adoption_fee=25.00)
+animal3 = Animal(id=3, name="Whiskers", species="Rabbit", age=1)
+
+# Add animals to the shelter
+shelter.add_animal(animal1)
+shelter.add_animal(animal2)
+shelter.add_animal(animal3)
+
+# Get available animals
+available_animals = shelter.get_available_animals()
+print("Available Animals for Adoption:")
+for animal in available_animals:
+    print(f"- {animal.name} ({animal.species}, {animal.breed if animal.breed else 'Unknown'})")
+    print(f"\tDescription: {animal.description}")
+    print(f"\tSpecial Needs: {animal.special_needs}")
+    print(f"\tAdoption Fee: ${animal.adoption_fee:.2f}")
+
+# Search for animals
+search_results = shelter.search_animals("cat")
+print("\nSearch Results:")
+for animal in search_results:
+    print(f"- {animal.name}")
+
+# Adopt an animal
+shelter.adopt_animal(animal1.id, "John Doe")  # Max gets adopted
+print(f"\n{animal1.name} has been adopted by {shelter.adoptions[0].adopter_name}!")
+
+
+
 ## Python Advanced ‐ Lecture 3. Generators, yeld keyword
 ### Task Nr.6
 ```python
