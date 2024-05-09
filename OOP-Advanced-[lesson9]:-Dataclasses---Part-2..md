@@ -195,7 +195,7 @@ It's worth noting that when inheriting from a dataclass, any fields defined in t
    Allow adding more attributes to `Train`, `Station`, and `Route` (e.g., train type, platform number at a station).
    Design a user interface (CLI) to interact with the train network and manage its elements.
 
-   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-3) 
+   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr2) 
 
 * Task Nr.3:
 
