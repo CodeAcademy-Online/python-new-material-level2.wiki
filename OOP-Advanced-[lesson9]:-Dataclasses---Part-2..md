@@ -145,7 +145,7 @@ It's worth noting that when inheriting from a dataclass, any fields defined in t
    string), or adoption fee (0).
    Create a separate class for adopting a pet, potentially tracking adopter information and the adoption date.
 
-   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-1-4) 
+   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr1) 
 
 
 * Task Nr.2:
