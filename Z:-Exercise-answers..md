@@ -91,7 +91,125 @@ shelter.adopt_animal(animal1.id, "John Doe")  # Max gets adopted
 print(f"\n{animal1.name} has been adopted by {shelter.adoptions[0].adopter_name}!")
 
 ```
+### Task Nr.2
 
+```python
+from dataclasses import dataclass, field
+from typing import List
+
+
+@dataclass(frozen=True)
+class Train:
+    id: int
+    name: str
+    capacity: int
+
+
+@dataclass(frozen=True)
+class Station:
+    id: int
+    name: str
+    city: str
+
+
+@dataclass(frozen=True)
+class Route:
+    id: int
+    origin: Station
+    destination: Station
+    travel_time: int
+
+
+class Network:
+    def __init__(self):
+        self.trains: List[Train] = []
+        self.stations: List[Station] = []
+        self.routes: List[Route] = []
+
+    def add_train(self, train: Train) -> None:
+        self.trains.append(train)
+
+    def remove_train(self, train_id: int) -> None:
+        for i, train in enumerate(self.trains):
+            if train.id == train_id:
+                del self.trains[i]
+                return
+        raise ValueError(f"Train with ID {train_id} not found in the network")
+
+    def add_station(self, station: Station) -> None:
+        self.stations.append(station)
+
+    def remove_station(self, station_id: int) -> None:
+        for i, station in enumerate(self.stations):
+            if station.id == station_id:
+                del self.stations[i]
+                return
+        raise ValueError(f"Station with ID {station_id} not found in the network")
+
+    def add_route(self, route: Route) -> None:
+        if route.origin not in self.stations or route.destination not in self.stations:
+            raise ValueError(f"Stations for route {route.id} not found in the network")
+        self.routes.append(route)
+
+    def remove_route(self, route_id: int) -> None:
+        for i, route in enumerate(self.routes):
+            if route.id == route_id:
+                del self.routes[i]
+                return
+        raise ValueError(f"Route with ID {route_id} not found in the network")
+
+    def get_trains(self) -> List[Train]:
+        return self.trains.copy()  # Return a copy to avoid modifying original list
+
+    def get_stations(self) -> List[Station]:
+        return self.stations.copy()  # Return a copy
+
+    def get_routes(self) -> List[Route]:
+        return self.routes.copy()  # Return a copy
+
+    def search_trains(self, query: str) -> List[Train]:
+        query = query.lower()
+        return [train for train in self.trains if query in train.name.lower()]
+
+    def search_stations(self, query: str) -> List[Station]:
+        query = query.lower()
+        return [
+            station
+            for station in self.stations
+            if query in station.name.lower() or query in station.city.lower()
+        ]
+
+    def search_routes(
+        self, origin_query: str = None, destination_query: str = None
+    ) -> List[Route]:
+        origin_query = origin_query.lower() if origin_query else None
+        destination_query = destination_query.lower() if destination_query else None
+        return [
+            route
+            for route in self.routes
+            if (
+                (not origin_query or origin_query in route.origin.name.lower())
+                and (not destination_query or destination_query in route.destination.name.lower())
+            )
+        ]
+
+
+# Example Usage
+network = Network()
+
+# Create trains, stations, and routes (using frozen=True)
+train1 = Train(id=1, name="Bullet Train Express", capacity=500)
+station1 = Station(id=1, name="Central Station", city="New City")
+station2 = Station(id=2, name="Coastline Station", city="Beach Town")
+route1 = Route(id=1, origin=station1, destination=station2, travel_time=60)
+
+# Add elements to the network
+network.add_train(train1)
+network.add_station(station1)
+network.add_station(station2)
+network.add_route(route1)
+
+```
 
 
 ## Python Advanced ‐ Lecture 3. Generators, yeld keyword
