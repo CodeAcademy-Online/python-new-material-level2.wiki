@@ -114,12 +114,38 @@ It's worth noting that when inheriting from a dataclass, any fields defined in t
 
 * Task Nr.1:
  
-  You have been asked to create a simple inventory management system for a small retail store. You need to define a `Product` class using the dataclass 
-  module that represents a product in the store. Each `Product` should have a unique `ID`, a `name`, a `description`, a `price`, and a `quantity in 
-  stock`. You also need to implement a method `calculate_total_cost` that calculates the total cost of a given number of items of the product, taking 
-  into account any discounts that may apply.
+  Create a program to manage a virtual animal shelter. The program should use `dataclasses` with type hints and default values to represent animals and 
+  offer functionalities for adding, removing, adopting, and searching for animals.
 
-  [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-1-4) 
+  Components:
+
+   `Animal` dataclass:
+
+   - `id` (int, required): Unique identifier for the animal.
+   - `name` (str, required): Name of the animal.
+   - `species` (str, required): Species of the animal (e.g., "Dog", "Cat", "Rabbit").
+   - `breed` (str, optional, default=None): Breed of the animal (if applicable).
+   - `age` (int, optional, default=None): Age of the animal (in years).
+   - `available` (bool, optional, default=True): Indicates if the animal is available for adoption.
+
+
+   `Shelter` class:
+   - Holds a list of Animal objects.
+   
+   Provides methods for:
+   - `add_animal` (self, animal: Animal): Adds a new Animal to the shelter.
+   - `remove_animal` (self, animal_id: int): Removes an animal by its ID from the shelter (raises an exception if not found).
+   - `adopt_animal` (self, animal_id: int): Marks an animal as adopted and removes it from the available list (raises an exception if not found or 
+     unavailable).
+   - `get_available_animals` (self) -> list[Animal]: Returns a list of all currently available animals for adoption.
+   - `search_animals` (self, query: str) -> list[Animal]: Returns a list of animals that match the search query in their name, species, or breed (case- 
+      insensitive).
+
+   Implement functionality to add additional attributes to `Animal` with default values, such as description (empty string), special needs (empty 
+   string), or adoption fee (0).
+   Create a separate class for adopting a pet, potentially tracking adopter information and the adoption date.
+
+   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-1-4) 
 
 
 * Task Nr.2:
@@ -135,9 +161,7 @@ It's worth noting that when inheriting from a dataclass, any fields defined in t
 
   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-3-3) 
 
-* Task Nr.4: 
 
-  [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-4-2) 
 
 
 ## 🌐  Extra reading (or watching 📺 ):
