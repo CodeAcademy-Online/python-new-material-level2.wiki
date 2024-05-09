@@ -1,5 +1,7 @@
 ## OOP Advanced [lesson9]: Dataclasses Part 2.
 
+```Python
+
 from dataclasses import dataclass
 from datetime import date
 
@@ -53,6 +55,8 @@ class Shelter:
     def search_animals(self, query: str) -> list[Animal]:
         query = query.lower()  # Make search case-insensitive
         return [animal for animal in self.animals if query in animal.name.lower() or query in animal.species.lower() or (animal.breed and query in animal.breed.lower())]
+
+```
 
 
 # Example Usage
