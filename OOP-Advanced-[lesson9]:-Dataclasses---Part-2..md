@@ -150,12 +150,52 @@ It's worth noting that when inheriting from a dataclass, any fields defined in t
 
 * Task Nr.2:
 
-  You need to create a program to manage a list of books in a library. Each book has a `title`, an `author`, a `publication year`, and an `ISBN`. You 
-  need to define a `Book` class using the `dataclass` module that contains attributes for these properties. You also need to implement a `Library` class 
-  that manages a list of books. The `Library` class should allow you to `add` and `remove` books from the library, search for books by `title` or 
-  `author`, and display the list of books currently in the library.
+  Create a program to manage a train network. The program should use dataclasses with frozen=True to represent trains, stations, and routes. It should 
+  offer functionalities for adding, removing, and searching for these elements.
 
-  [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-3) 
+  Components:
+
+  `Train` dataclass (frozen=True):
+
+  - `id` (int, required): Unique identifier for the train.
+  - `name` (str, required): Name or model of the train.
+  - `capacity` (int, required): Passenger capacity of the train.
+  
+  `Station` dataclass (frozen=True):
+
+   - `id` (int, required): Unique identifier for the station.
+   - `name` (str, required): Name of the station.
+   - `city` (str, required): City where the station is located.
+   
+  `Route` dataclass (frozen=True):
+
+   - `id` (int, required): Unique identifier for the route.
+   - `origin` (`Station` object, required): Origin station of the route.
+   - destination (`Station` object, required): Destination station of the route.
+   - `travel_time` (int, required): Travel time between origin and destination (in minutes).
+
+  `Network` class:
+   Holds lists of `Train`, `Station`, and `Route` objects.
+
+   Provides methods for:
+    - `add_train` -  Adds a new Train to the network.
+    - `remove_train` - Removes a train by its ID (raises an exception if not found).
+    - `add_station` - Adds a new Station to the network.
+    - `remove_station` - Removes a station by its ID (raises an exception if not found).
+    - `add_route` -  Adds a new Route to the network.
+    - `remove_route` -  Removes a route by its ID (raises an exception if not found).
+    - `get_trains` - Returns a list of all trains in the network.
+    - `get_stations` - Returns a list of all stations in the network.
+    -`get_routes` - Returns a list of all routes in the network.
+    -  `search_trains`(self, query: str) -> list[Train]: Returns a list of trains that match the search query in their name (case-insensitive).
+    - `search_stations`- Returns a list of stations that match the search query in their name or city (case- insensitive).
+    - `search_routes`- Returns a list of routes that match the origin or destination search queries (case-insensitive).
+
+   Implement error handling and validation for user input (e.g., ensuring capacity is positive).
+   Allow adding more attributes to `Train`, `Station`, and `Route` (e.g., train type, platform number at a station).
+   Design a user interface (CLI) to interact with the train network and manage its elements.
+
+   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-3) 
 
 * Task Nr.3:
 
