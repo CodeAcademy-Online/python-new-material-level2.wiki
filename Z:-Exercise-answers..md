@@ -57,8 +57,6 @@ class Shelter:
         query = query.lower()  # Make search case-insensitive
         return [animal for animal in self.animals if query in animal.name.lower() or query in animal.species.lower() or (animal.breed and query in animal.breed.lower())]
 
-```
-
 
 # Example Usage
 shelter = Shelter()
@@ -91,6 +89,8 @@ for animal in search_results:
 # Adopt an animal
 shelter.adopt_animal(animal1.id, "John Doe")  # Max gets adopted
 print(f"\n{animal1.name} has been adopted by {shelter.adoptions[0].adopter_name}!")
+
+```
 
 
 
