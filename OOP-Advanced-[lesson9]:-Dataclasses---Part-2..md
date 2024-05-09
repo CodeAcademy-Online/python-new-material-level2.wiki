@@ -198,8 +198,25 @@ It's worth noting that when inheriting from a dataclass, any fields defined in t
    [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr2) 
 
 * Task Nr.3:
+  Your task is to create a Python program that simulates a farm with different types of animals. Follow the instructions below to complete the program:
+   
+   Create a class called `Animal`. This class should have two attributes:
+   - `species` (default: "Unknown")
+   - `sound` (default: "Unknown")
 
-  [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-3-3) 
+   Create a class called `Farm`. This class should have the following methods and attributes:
+   - `animals`: A list to store `Animal` objects.
+   - `add_animal`: A method to add an `Animal` object to the farm.
+   - `count_species()`: A method that returns a dictionary containing the count of each species of animals on the farm.
+   - create_farm(): A class method that takes a list of `Animal` objects and returns a new `Farm` instance initialized with these animals.
+
+   Implement the `Horse` class inheriting from the `Animal` class with the specified default values.
+   Modify the `Farm` class to allow initialization with a list of animals.
+   Implement the `count_species() method in the `Farm` class as described.
+   Implement the create_farm() class method in the `Farm` class as described.
+   Test your solution by creating a farm with several animals of different species and print out the count 
+
+   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr3) 
 
 
 
