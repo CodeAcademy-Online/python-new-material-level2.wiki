@@ -211,6 +211,60 @@ network.add_route(route1)
 
 ```
 
+### Task Nr.3
+
+```python
+from dataclasses import dataclass, field
+from typing import List
+
+@dataclass(frozen=True)
+class Animal:
+    species: str = "Unknown"
+    sound: str = "Unknown"
+
+@dataclass(frozen=True)
+class Farm:
+    animals: List[Animal] = field(default_factory=list)
+
+    def add_animal(self, animal: Animal):
+        self.animals.append(animal)
+
+    def count_species(self):
+        species_count = {}
+        for animal in self.animals:
+            species_count[animal.species] = species_count.get(animal.species, 0) + 1
+        return species_count
+
+    @classmethod
+    def create_farm(cls, animal_list: List[Animal]):
+        return cls(animal_list)
+
+@dataclass(frozen=True)
+class Cow(Animal):
+    species: str = "Cow"
+    sound: str = "Moo"
+
+@dataclass(frozen=True)
+class Chicken(Animal):
+    species: str = "Chicken"
+    sound: str = "Cluck"
+
+@dataclass(frozen=True)
+class Horse(Animal):
+    species: str = "Horse"
+    sound: str = "Neigh"
+
+# Testing
+if __name__ == "__main__":
+    animals = [Cow(), Cow(), Chicken(), Horse(), Horse(), Horse()]
+    farm = Farm.create_farm(animals)
+    print("Farm animals:", farm.animals)
+    print("Species count:", farm.count_species())
+
+Farm animals: [Animal(species='Cow', sound='Moo'), Animal(species='Cow', sound='Moo'), Animal(species='Chicken', sound='Cluck'), Animal(species='Horse', sound='Neigh'), Animal(species='Horse', sound='Neigh'), Animal(species='Horse', sound='Neigh')]
+Species count: {'Cow': 2, 'Chicken': 1, 'Horse': 3}
+
+```
 
 ## Python Advanced ‐ Lecture 3. Generators, yeld keyword
 ### Task Nr.6
