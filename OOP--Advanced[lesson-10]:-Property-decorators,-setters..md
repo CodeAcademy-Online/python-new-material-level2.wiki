@@ -77,6 +77,80 @@ class C(object):
 
 Note: **The names of getter, setter and deleter methods should be the same. The best choice is to use the attribute’s name.**
 
+Here is another example : 
+
+```python
+class Person:
+    def __init__(self, name: str, age: int) -> None:
+        self._name = name
+        self._age = age
+
+    @property
+    def name(self) -> str:
+        """The name property."""
+        return self._name
+
+    @name.setter
+    def name(self, value: str) -> None:
+        if not isinstance(value, str):
+            raise ValueError("Name must be a string.")
+        self._name = value
+
+    @name.deleter
+    def name(self) -> None:
+        print(f"Deleting name '{self._name}'")
+        self._name = None
+
+    @property
+    def age(self) -> int:
+        """The age property."""
+        return self._age
+
+    @age.setter
+    def age(self, value: int) -> None:
+        if not isinstance(value, int):
+            raise ValueError("Age must be an integer.")
+        if value < 0:
+            raise ValueError("Age cannot be negative.")
+        self._age = value
+
+    @age.deleter
+    def age(self) -> None:
+        print(f"Deleting age '{self._age}'")
+        self._age = None
+
+# Example usage
+person = Person("Alice", 30)
+print(person.name)  # Output: Alice
+print(person.age)   # Output: 30
+
+person.name = "Bob"
+person.age = 35
+print(person.name)  # Output: Bob
+print(person.age)   # Output: 35
+
+# Attempt to delete name and age
+del person.name  # Output: Deleting name 'Bob'
+del person.age   # Output: Deleting age '35'
+
+# Trying to access deleted attributes will raise an error if they are used.
+try:
+    print(person.name)  # This will output None since the value has been deleted.
+except AttributeError as e:
+    print(e)
+
+try:
+    print(person.age)  # This will output None since the value has been deleted.
+except AttributeError as e:
+    print(e)
+
+```
+
+ - The `Person` class has two attributes: `_name` and `_age`, which are set in the `__init__` method.
+ - The `setter` methods for `name` and `age` include type checks and additional validation.
+ - The `deleter` methods for `name` and `age` print a message and set the attributes to `None`.
+ - This approach ensures that the properties are accessed and modified in a controlled manner, adhering to the specified types and validation rules.
+
 ### Define a Read-only Attribute
 
 As we known, there are three methods (getter, setter and deleter) we can define by the property decorator. If one of the three methods is not defined, **we cannot use this method**. Therefore, we can skillfully use the property decorator _to define a read-only attribute_. For example:
