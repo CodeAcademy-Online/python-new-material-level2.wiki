@@ -218,7 +218,7 @@ As the above example shown, we don’t define the `setter` method of `score` , s
    - `balance`: The `getter` should return the current balance. The `setter` should validate the balance (non-negative float). The `deleter` should print 
       a message and set the balance to `0.0`.
 
-   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-4) 
+   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-3-4) 
  
 ## 🌐  Extra reading (or watching 📺 ):
 
