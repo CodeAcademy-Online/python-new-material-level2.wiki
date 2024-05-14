@@ -6,9 +6,9 @@ Objektiniame programavime kiekvienas klasės atributas gali turėti tris pagrind
 * `Setter` metodą jo reikšmei nustatyti.
 * Metodas `deleter`, skirtas jam ištrinti.
 
-Pythone savybės yra būdas kontroliuoti prieigą prie klasės atributų. Dekoratorius `@property` gali būti naudojamas apibrėžti metodui `getter`, kuris gauna atributo vertę, o dekoratorius `@propertyname.setter` gali būti naudojamas apibrėžti metodui setter, kuris nustato atributo vertę. Tai leidžia geriau kontroliuoti atributų elgseną, kartu išlaikant paprastą, lengvai naudojamą sąsają klasės naudotojui.
+Python kalboje `savybės` yra būdas kontroliuoti prieigą prie klasės atributų. Dekoratorius `@property` gali būti naudojamas apibrėžti metodui `getter`, kuris gauna atributo vertę, o dekoratorius `@propertyname.setter` gali būti naudojamas apibrėžti metodui `setter`, kuris nustato atributo vertę. Tai leidžia geriau kontroliuoti atributų elgseną, kartu išlaikant paprastą, lengvai naudojamą sąsają klasės naudotojui.
 
-Štai pavyzdys, kaip naudoti dekoratorių @property, kad apibrėžtumėte getter metodą:
+Štai pavyzdys, kaip naudoti dekoratorių `@property`, kad apibrėžtumėte `getter` metodą:
 
 ```python3
 class Rectangle:
@@ -24,9 +24,9 @@ r = Rectangle(3.0, 4.0)
 print(r.area)  # output: 12.0
 
 ```
-Šiame pavyzdyje apibrėšime klasę `Rectangle` su dviem atributais - `width` ir `height`. Tada naudojame dekoratorių `@property`, kad apibrėžtume geter metodą area, kuris apskaičiuoja stačiakampio plotą padaugindamas atributus `platumas` ir `aukštis`. Tada galime naudoti `r.area`, kad gautume stačiakampio plotą, neskambindami atskiru metodu.
+Šiame pavyzdyje apibrėšime klasę `Rectangle` su dviem atributais - `width` ir `height`. Tada naudojame dekoratorių `@property`, kad apibrėžtume `geter` metodą `area`, kuris apskaičiuoja stačiakampio plotą padaugindamas atributus `width` ir `height`. Tada galime naudoti `r.area`, kad gautume stačiakampio plotą, nekviesdami atskiru metodu.
 
-### Kaip naudoti savybių dekoratorių (property decorator)?
+### Kaip naudoti savybių dekoratorių (`property decorator`)?
 
 Įgyvendinkime `Student` klasę taip:
 
@@ -54,7 +54,7 @@ Tom = Student()
 Tom.score = 999
 # ValueError: The score must be between 0 ~ 100!
 ```
-Kaip matyti iš pirmiau pateikto kodo, panaudoję dekoratorių `@property`, galime tiesiogiai nustatyti reikšmę ir užtikrinti jos galiojimą. **Property dekoratorius** yra labai naudingas ir plačiai naudojamas mechanizmas Python klasėse. Jis padeda mums tiesiogiai kviesti `getter`, `setter` ir `deleter` metodus pagal atributą.
+Kaip matyti iš pirmiau pateikto kodo, panaudoję dekoratorių `@property`, galime tiesiogiai nustatyti reikšmę ir užtikrinti jos galiojimą. **`property` dekoratorius** yra labai naudingas ir plačiai naudojamas mechanizmas Python klasėse. Jis padeda mums tiesiogiai kviesti `getter`, `setter` ir `deleter` metodus pagal atributą.
 
 Dažniausiai pasitaikantis šablonas, kaip naudoti savybės dekoratorių, yra toks:
 
@@ -145,12 +145,12 @@ except AttributeError as e:
 
 ```
 
- - `Person` klasė turi du atributus: Asmuo turi du atributus: `_vardas` ir `_vaikas`, kurie nustatomi `__init__` metodu.
- - `Vardas` ir `Vaikas` metoduose `setter` yra tipo patikros ir papildomas patvirtinimas.
+ - `Person` klasė turi du atributus: `Person` turi du atributus: `_name` ir `_age`, kurie nustatomi `__init__` metodu.
+ - `name` ir `age`  `setter` metoduose yra tipų patikros ir papildomas patvirtinimas.
  - Metodai `deleter`, skirti `name` ir `age`, spausdina pranešimą ir nustato atributų reikšmę `None`.
  - Šis metodas užtikrina, kad savybės būtų pasiekiamos ir keičiamos kontroliuojamu būdu, laikantis nurodytų tipų ir patvirtinimo taisyklių.
 
-#### Apibrėžkite tik skaitymui skirtą atributą
+### Apibrėžkite tik nuskaitymui skirtą (`read-only`) atributą
 
 Kaip žinome, yra trys metodai (`getter`, `setter` ir `deleter`), kuriuos galime apibrėžti naudodami savybės dekoratorių. Jei vienas iš šių trijų metodų nėra apibrėžtas, **to metodo negalime naudoti**. Todėl galime sumaniai naudoti savybės dekoratorių _apibrėžti tik skaitymui skirtą atributą_. 
 Pavyzdžiui:
@@ -179,16 +179,15 @@ Kaip parodyta pirmiau pateiktame pavyzdyje, neapibrėžiame `score` metodo `sett
 ## Pratimai: 
 
 * Užduotis Nr.1:  
-  Parašykite `Temperatūros klasę`, kuri turi `celcijaus` ir `fahrenheito` savybes. Savybė `celsius` saugo temperatūrą `Celsijaus` laipsniais, o 
-  savybė fahrenheit saugo temperatūrą `Fahrenheit`. Savybė `fahrenheit` turėtų būti apskaičiuota savybė, kuri konvertuoja `Celsius` temperatūrą. 
-  į `Fahrenheito` temperatūrą.
+  Parašykite `Temperature` klasę, kuri turi `celsijaus` ir `faranheito` savybes. Savybė `celsius` saugo temperatūrą `Celsijaus` laipsniais, o 
+   faranheito savybė saugo temperatūrą `Fahrenheit`. faranheito savybė turėtų būti apskaičiuota kaip savybė, kuri konvertuoja `Celsius` temperatūrą. 
+  į `Fahrenheit` temperatūrą.
 
   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-1-5) 
 
 * Užduotis Nr.2 :
-  Parašykite `Vartotojo` klasę, turinčią savybę `paslaptažodis`. Savybė `password` turėtų būti apskaičiuota savybė, kuri tikrina, ar slaptažodis yra stiprus. 
-  slaptažodis yra pakankamas. Slaptažodis `password` laikomas stipriu, jei jį sudaro ne mažiau kaip 8 simboliai, bent viena didžioji raidė, viena mažoji raidė ir viena 
-  skaičius.
+  Parašykite `User` klasę, turinčią savybę `password`. Savybė `password` turėtų būti apskaičiuota kaip savybė, kuri tikrina, ar slaptažodis yra stiprus. 
+  Slaptažodis `password` laikomas stipriu, jei jį sudaro ne mažiau kaip `8` simboliai, bent viena didžioji raidė, viena mažoji  raidė ir viena skaičius.
 
   [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-4) 
 
@@ -211,10 +210,10 @@ Kaip parodyta pirmiau pateiktame pavyzdyje, neapibrėžiame `score` metodo `sett
 
    Savybės:
 
-   - savininkas`: `Getter` turi grąžinti savininko vardą ir pavardę. Funkcija `setter` turėtų patvirtinti vardą (ne tuščia eilutė). `deleter` turėtų spausdinti pranešimą 
-      ir nustatyti savininko vardą į `Nežinomas`.
-   - `balansas`: `Getter` turėtų grąžinti esamą likutį. Funkcija `setter` turėtų patvirtinti likutį (ne neigiamą kintamąjį skaičių). `deleter` turėtų spausdinti 
-      pranešimą ir nustatyti balansą į `0,0`.
+   - `owner`: `Getter` turi grąžinti savininko vardą ir pavardę. Funkcija `setter` turėtų patvirtinti vardą (ne tuščia eilutė). `deleter` turėtų 
+     spausdinti pranešimą ir nustatyti savininko vardą į `Unknown`.
+   - `balance`: `Getter` turėtų grąžinti esamą likutį. Funkcija `setter` turėtų patvirtinti likutį (ne neigiamą kintamąjį skaičių). `deleter` turėtų 
+      spausdinti pranešimą ir nustatyti balansą į `0,0`.
 
    [Atsakymas](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-3-4) 
  
