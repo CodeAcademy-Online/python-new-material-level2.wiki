@@ -151,9 +151,9 @@ except AttributeError as e:
  - The `deleter` methods for `name` and `age` print a message and set the attributes to `None`.
  - This approach ensures that the properties are accessed and modified in a controlled manner, adhering to the specified types and validation rules.
 
-### Define a Read-only Attribute
+### Define a `read-only` attribute
 
-As we known, there are three methods (getter, setter and deleter) we can define by the property decorator. If one of the three methods is not defined, **we cannot use this method**. Therefore, we can skillfully use the property decorator _to define a read-only attribute_. For example:
+As we known, there are three methods (`getter`, `setter` and `deleter`) we can define by the property decorator. If one of the three methods is not defined, **we cannot use this method**. Therefore, we can skillfully use the property decorator _to define a read-only attribute_. For example:
 
 ```python3
 class Student:
