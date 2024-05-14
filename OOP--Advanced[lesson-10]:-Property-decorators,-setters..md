@@ -193,6 +193,32 @@ As the above example shown, we don’t define the `setter` method of `score` , s
   number.
 
   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-4) 
+
+* Task Nr.3 :
+  Implement a `BankAccount` Class with Property Decorators
+  Create a `BankAccount` class that includes the following features:
+
+   Attributes:
+
+   - `account_number` (`string`): A read-only attribute that cannot be changed after initialization.
+   - `owner` (`string`): The name of the account owner. It must be a `string` and cannot be empty.
+   - `balance` (`float`): The balance of the account. It must be a `float` and cannot be negative.
+   
+   Methods:
+
+   -`deposit`: Adds the specified amount to the balance. The amount must be positive.
+   -`withdraw`: Deducts the specified amount from the balance if sufficient funds are available. The amount must be positive and less than or equal to 
+     the current balance.
+
+
+   Properties:
+
+   - `owner`: The `getter` should return the owner's name. The `setter` should validate the name (non-empty string). The `deleter` should print a message 
+      and set the owner's name to `Unknown`.
+   - `balance`: The `getter` should return the current balance. The `setter` should validate the balance (non-negative float). The `deleter` should print 
+      a message and set the balance to `0.0`.
+
+   [Answer](https://github.com/CodeAcademy-Online/python-new-material-level2/wiki/Z:-Exercise-answers.#task-nr-2-4) 
  
 ## 🌐  Extra reading (or watching 📺 ):
 
