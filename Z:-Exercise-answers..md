@@ -1177,6 +1177,85 @@ class User:
 
 ```
 
+### Task Nr. 3:
+
+```python
+class BankAccount:
+    def __init__(self, account_number: str, owner: str, balance: float) -> None:
+        self._account_number = account_number
+        self.owner = owner  # Using the setter to validate
+        self.balance = balance  # Using the setter to validate
+
+    @property
+    def account_number(self) -> str:
+        """The account number property."""
+        return self._account_number
+
+    @property
+    def owner(self) -> str:
+        """The owner property."""
+        return self._owner
+
+    @owner.setter
+    def owner(self, value: str) -> None:
+        if not isinstance(value, str) or not value:
+            raise ValueError("Owner name must be a non-empty string.")
+        self._owner = value
+
+    @owner.deleter
+    def owner(self) -> None:
+        print(f"Deleting owner '{self._owner}'")
+        self._owner = "Unknown"
+
+    @property
+    def balance(self) -> float:
+        """The balance property."""
+        return self._balance
+
+    @balance.setter
+    def balance(self, value: float) -> None:
+        if not isinstance(value, float) or value < 0:
+            raise ValueError("Balance must be a non-negative float.")
+        self._balance = value
+
+    @balance.deleter
+    def balance(self) -> None:
+        print(f"Deleting balance '{self._balance}'")
+        self._balance = 0.0
+
+    def deposit(self, amount: float) -> None:
+        if not isinstance(amount, float) or amount <= 0:
+            raise ValueError("Deposit amount must be a positive float.")
+        self.balance += amount
+
+    def withdraw(self, amount: float) -> None:
+        if not isinstance(amount, float) or amount <= 0:
+            raise ValueError("Withdrawal amount must be a positive float.")
+        if amount > self.balance:
+            raise ValueError("Insufficient funds.")
+        self.balance -= amount
+
+# Example usage
+account = BankAccount("123456789", "Alice", 1000.0)
+print(account.account_number)  # Output: 123456789
+print(account.owner)           # Output: Alice
+print(account.balance)         # Output: 1000.0
+
+account.deposit(200.0)
+print(account.balance)         # Output: 1200.0
+
+account.withdraw(300.0)
+print(account.balance)         # Output: 900.0
+
+# Attempt to delete owner and balance
+del account.owner              # Output: Deleting owner 'Alice'
+print(account.owner)           # Output: Unknown
+
+del account.balance            # Output: Deleting balance '900.0'
+print(account.balance)         # Output: 0.0
+
+```
+
 ## Mongo DB - lesson 2: PyMongo and CRUD operations
 
 ### Task Nr. 1:
