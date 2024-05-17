@@ -4,7 +4,7 @@ In computer science, functional programming is a **programming paradigm where pr
 
 In this section We will pay more attention on some functions already supplied by python programming language to make our lives a bit easier. The things we are going to cover here are also useful for **OOP paradigms** as well. 
 
-In Python in general everything is an **`object`**, thus functions do escape this either. Functions can be assigned to have other names etc.
+In Python in general everything is an **`object`**, thus functions do not escape this either. Functions can be assigned to have other names etc.
 
 ## `Overview`
 
