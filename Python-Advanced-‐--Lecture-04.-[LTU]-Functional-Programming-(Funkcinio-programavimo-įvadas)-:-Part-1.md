@@ -4,15 +4,15 @@ Kompiuterių moksle funkcinis programavimas - tai **programavimo paradigma, kai 
 
 Šiame skyriuje daugiau dėmesio skirsime kai kurioms python programavimo kalbos jau pateiktoms funkcijoms, kurios šiek tiek palengvina mūsų gyvenimą. Dalykai, kuriuos čia aptarsime, taip pat naudingi ir **OOP paradigmoms**. 
 
-Python kalboje apskritai viskas yra **`objektas`**, taigi funkcijos taip pat to išvengia. Funkcijoms galima priskirti kitus vardus ir pan.
+Python kalboje apskritai viskas yra **`objektas`**, taigi funkcijos taip pat to neišvengia. Funkcijoms galima priskirti kitus vardus ir pan.
 
 ### `Apžvalga`
 
-`Funkcinis programavimas` apskritai nesaugo jokios programos būsenos. Daugiausia funkcijos negali žinoti ir keisti jokių `globalų`. 
+`Funkcinis programavimas` apskritai nesaugo jokios programos būsenos. Pagrinde funkcijos negali žinoti ir keisti jokių globalių kintamųjų. 
 `Funkcinis programavimas` atliekamas pagal tam tikras taisykles:
 - Naudojame grynąsias (idempotentines) funkcijas.
-- Neprieiname prie globalių būsenos kintamųjų ir jų nekeičiame
-- Jokiomis aplinkybėmis negali keistis funkcijos rezultatai, jei pateikiami tie patys įėjimai
+- Neprieiname prie globalių būsenos kintamųjų ir jų nekeičiame.
+- Jokiomis aplinkybėmis negali keistis funkcijos rezultatai, jei pateikiami tie patys duomenų įvedimai.
 
 **PASTABA** ❗Funkcinio programavimo funkcijos neturi jokio šalutinio poveikio. Tai reiškia, kad jas taikydami nieko neįrašome į atmintį, tiesiog atvaizduojame įvestį į išvestį.
 
@@ -87,14 +87,14 @@ lambda <parameter_list>: <expression>
 | : | Punctuation that separates <parameter_list> from <expression> |
 | expression| An expression usually involving the names in <parameter_list> |
 
-Taigi dabar šiek tiek tęsime lambda funkcijų aptarimą. Tarkime, norime apibrėžti lambda funkciją, kuri grąžina atvirkštinę eilutę:
+Taigi dabar šiek tiek tęsime `lambda` funkcijų aptarimą. Tarkime, norime apibrėžti `lambda` funkciją, kuri grąžina atvirkštinę eilutę:
 
 ```python
 reverse = lambda s: s[::-1]
 reverse("I am a string")
 # 'gnirts a ma I'
 ```
-Iš tikrųjų tai yra lygiavertis variantas:
+Iš tikrųjų tai galima aprašyti šitaip:
 
 ```python
 def reverse(s):
@@ -111,14 +111,14 @@ reverse("I am a string")
 
 ```
 Kaip matote, abu jie duoda tą patį rezultatą.
-Be to, kaip jau matėte, lambda funkcijai nebūtina priskirti vardo, ją galima iškviesti tiesiogiai:
+Be to, kaip jau matėte, `lambda` funkcijai nebūtina priskirti vardo, ją galima iškviesti tiesiogiai:
 
 ```python
 (lambda s: s[::-1])("I am a string")
 # 'gnirts a ma I'
 ```
 
-One more example:
+Dar vienas pavyzdys:
 
 ```python
 (lambda x1, x2, x3: (x1 + x2 + x3) / 3)(9, 6, 6)
@@ -134,7 +134,7 @@ callable(lambda s: s[::-1])
 # True
 ```
 
-**PAMINĖJIMAS** ❗ gali būti iškviečiamas: Jei objekto argumentas yra iškviečiamas, grąžinama `True`, jei ne - `False`.
+**PASTABA** ❗`callable` : Jei objekto argumentas yra iškviečiamas, grąžinama `True`, jei ne - `False`.
 
 Peržiūrime anksčiau sukurtą kodą:
 
@@ -148,7 +148,7 @@ sorted(animals, key=reverse_len)
 # ['ferret', 'gecko', 'vole', 'dog']
 ```
 
-Tai galima pakeisti naudojant lambda funkciją:
+Tai galima pakeisti naudojant `lambda` funkciją:
 
 ```python
 animals = ["ferret", "vole", "dog", "gecko"]
@@ -159,7 +159,7 @@ Atrodo šiek tiek kompaktiškesnis ir vis dar gana įskaitomas, tiesa? Kaip ir b
 
 
 
-**PAMINĖJIMAS** ❗ Su `lambda` galima apibrėžti tik gana paprastas funkcijas. Iš lambda išraiškos grąžinama vertė gali būti tik viena išraiška. Į lambda išraišką negalima įtraukti tokių teiginių, kaip priskyrimas ar grąžinimas, taip pat valdymo struktūrų, tokių kaip `for`, `while` ar `def`.
+**PASTABA** ❗ Su `lambda` galima apibrėžti tik gana paprastas funkcijas. Iš `lambda` išraiškos grąžinama vertė gali būti tik viena išraiška. Į `lambda` išraišką negalima įtraukti tokių teiginių, kaip priskyrimas ar grąžinimas, taip pat valdymo struktūrų, tokių kaip `for`, `while` ar `def`.
 
 Kaip matėme anksčiau, python funkcijos gali grąžinti bet ką:
 
@@ -170,7 +170,7 @@ def func(x):
 func(2)
 # (2, 4, 16)
 ```
-Šiuo atveju tiesiog grąžiname `Tuple`. Tarkime, bandome tą patį padaryti su lambda funkcijomis:
+Šiuo atveju tiesiog grąžiname `Tuple`. Tarkime, bandome tą patį padaryti su `lambda` funkcijomis:
 
 ```python
 (lambda x: x, x ** 2, x ** 3)(3)
@@ -179,7 +179,7 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 NameError: name 'x' is not defined
 ```
-To work with this is all you got to do is explicitly tell python that this is a `Tuple` object that we are returning:
+Norint su tuo dirbti, tereikia aiškiai nurodyti, kad tai yra `Tuple` objektas, kurį mes grąžiname:
 
 ```python
 (lambda x: (x, x ** 2, x ** 3))(3)
@@ -193,7 +193,7 @@ To work with this is all you got to do is explicitly tell python that this is a 
 Kaip matote, gali būti daugybė variantų, ką **lambda funkcijos** gali grąžinti.
 
 
-Dar viena paskutinė detalė: Jei lambda išraišką reikia įtraukti į suformatuotą eilutės literatūrą (f-string), tuomet ją reikia įrašyti į aiškius skliaustelius:
+Dar viena detalė: Jei `lambda` išraišką reikia įtraukti į suformatuotą eilutės išraišką (`f-string`), tuomet ją reikia įrašyti į aiškius skliaustelius:
 
 ```python
 print(f"--- {lambda s: s[::-1]} ---")
@@ -214,12 +214,12 @@ print(f"--- {(lambda s: s[::-1])('I am a string')} ---")
 
 ## Pratimai: 🧠 
 
-1) Parašykite Python programą, kuri, naudodama `Lambda`, rastų, ar duota `stringa` prasideda tam tikru simboliu. Išvestis: `True` arba `False`.
+1) Parašykite Python programą, kuri, naudodama `Lambda`, rastų, ar duotas `string` prasideda tam tikru simboliu. Išvestis: `True` arba `False`.
 
-2) Parašykite Python programą, kad sukurtumėte `lambda` funkciją, kuri prie duoto skaičiaus, perduoto kaip argumentas, pridėtų `15`, taip pat sukurkite `lambda` funkciją, kuri 
-   padaugina argumentą `x` iš argumento `y` ir išspausdina rezultatą.
+2) Parašykite `lambda` funkciją, kuri prie duoto skaičiaus, perduoto kaip argumentas, pridėtų `15`, taip pat sukurkite 
+   `lambda` funkciją, kuri padaugina argumentą `x` iš argumento `y` ir išspausdina rezultatą.
 
-3) Parašykite Python programą, kuri, naudodama `Lambda`, kiekvieną skaičių iš pateikto `integralinių skaičių` sąrašo pakeltų į kvadratą ir kubą.
+3) Parašykite Python programą, kuri, naudodama `Lambda`, kiekvieną skaičių iš pateikto `integralinių skaičių` sąrašo pakeltų kavadratu ir kubu.
 
 4) Parašykite „Python“ programą, kuri išgautų `metus, mėnesį, datą ir laiką` naudodama `Lambda`. Išvesties pavyzdys:
 
@@ -231,7 +231,7 @@ print(f"--- {(lambda s: s[::-1])('I am a string')} ---")
    09:03:32.744178
    ```
 
-5) Parašykite Python programą, kuri, naudodama `Lambda`, rūšiuotų `list`, sudarytą iš `tuple`.
+5) Parašykite Python programą, kuri, naudodama `Lambda`, surūšiuotų `list`, sudarytą iš `tuple`.
    ```python
    # Original list of tuples:
    [('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)]
@@ -240,7 +240,7 @@ print(f"--- {(lambda s: s[::-1])('I am a string')} ---")
    [('Social sciences', 82), ('English', 88), ('Science', 90), ('Maths', 97)]
    ```
 
-6) Parašykite Python programą, kuri, naudodama `Lambda`, rūšiuotų žodynų `sąrašą` pagal `spalvos vertę`.
+6) Parašykite Python programą, kuri, naudodama `Lambda`, surūšiuotų žodynų `sąrašą` pagal `spalvos vertę`.
 
    ```python
    # Original list of dictionaries :
