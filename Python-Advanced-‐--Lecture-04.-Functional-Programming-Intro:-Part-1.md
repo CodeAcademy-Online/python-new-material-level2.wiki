@@ -35,8 +35,37 @@ animals = ["ferret", "vole", "dog", "gecko"]
 sorted(animals, key=len)
 # ['dog', 'vole', 'gecko', 'ferret']
 ```
+Here is another example:
 
+```python
+from typing import Dict, List
 
+# Define Book type with key-value pairs representing book attributes
+Book = Dict[str, int | str]
+
+books: List[Book] = [
+    {"title": "The Lord of the Rings", "author": "J.R.R. Tolkien", "publication_year": 1954},
+    {"title": "Pride and Prejudice", "author": "Jane Austen", "publication_year": 1813},
+    {"title": "To Kill a Mockingbird", "author": "Harper Lee", "publication_year": 1960},
+    {"title": "The Hitchhiker's Guide to the Galaxy", "author": "Douglas Adams", "publication_year": 1979},
+]
+
+# Sort by publication year and title with type annotation for key function
+def sort_by_pub_year_and_title(book: Book) -> tuple[int, str]:
+  return (book["publication_year"], book["title"])
+
+sorted_by_pub_year_title = sorted(books, key=sort_by_pub_year_and_title, reverse=True)
+
+# Print the sorted list of books
+print("Books sorted by publication year (descending) and title:")
+for book in sorted_by_pub_year_title:
+    print(f"{book['title']} by {book['author']} ({book['publication_year']})")
+
+```
+This example sorts the books based on two criteria:
+
+- `Publication Year` (Descending): Sorts books with a later publication year first.
+- `Title`: Sorts books with the same publication year alphabetically by title.
 
 ### `Lambda functions`
 
@@ -190,9 +219,12 @@ print(f"--- {(lambda s: s[::-1])('I am a string')} ---")
 ## Exercises: 🧠 
 
 1) Write a Python program to find if a given `string` starts with a given character using `Lambda`. Output:`True` or `False`
+
 2) Write a Python program to create a `lambda` function that adds `15` to a given number passed in as an argument, also create a `lambda` function that 
    multiplies argument `x` with argument `y` and print the result.
+
 3) Write a Python program to square and cube every number in a given list of `integers` using `Lambda`.
+
 4) Write a Python program to extract `year, month, date and time` using `Lambda`. Sample Output:
    ```python
    2020-01-15 09:03:32.744178
@@ -203,6 +235,7 @@ print(f"--- {(lambda s: s[::-1])('I am a string')} ---")
    ```
  
 5) Write a Python program to `sort` a `list` of `tuples` using `Lambda`.
+
    ```python
    # Original list of tuples:
    [('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)]
@@ -211,6 +244,7 @@ print(f"--- {(lambda s: s[::-1])('I am a string')} ---")
    [('Social sciences', 82), ('English', 88), ('Science', 90), ('Maths', 97)]
    ```
 6) Write a Python program to `sort` a `list` of dictionaries buy `color value` using `Lambda`.
+
    ```python
    # Original list of dictionaries :
    [{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Mi Max', 'model': '2', 'color': 'Gold'}, {'make': 'Samsung', 'model': 7, 'color': 
@@ -221,6 +255,7 @@ print(f"--- {(lambda s: s[::-1])('I am a string')} ---")
    'Gold'}]
    ```
 7) Write a Python program to `sort` a given matrix in `ascending` order according to the sum of its rows using `lambda`.
+
    ```python
    # Original Matrix:  
    `[[1, 2, 3], [2, 4, 5], [1, 1, 1]]`
